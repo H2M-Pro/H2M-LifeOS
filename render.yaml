@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: h2m-lifeos-api
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: backend/lifeos-api
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+
+
