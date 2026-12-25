@@ -1,3 +1,4 @@
+
 package com.h2m.lifeos_api.controller;
 
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -7,7 +8,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+    "http://localhost:5173",
+    "https://h2m-lifeos.vercel.app"
+})
 public class HealthController {
 
     @GetMapping("/health")
@@ -15,3 +19,4 @@ public class HealthController {
         return "H2M LifeOS Backend is running successfully!";
     }
 }
+

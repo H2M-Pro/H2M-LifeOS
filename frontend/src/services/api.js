@@ -1,7 +1,6 @@
-const API_BASE_URL = "http://localhost:8080/api";
+const API_BASE_URL = "https://h2m-lifeos-api.onrender.com/api";
 
 export async function checkBackendHealth() {
-
     const response = await fetch(`${API_BASE_URL}/health`);
 
     if (!response.ok) {
