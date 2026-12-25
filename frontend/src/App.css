@@ -1,0 +1,35 @@
+.app {
+    min-height: 100vh;
+    padding: 60px 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+}
+
+.app h1 {
+    color: #0B1F3A;
+    font-size: 36px;
+}
+
+.app > p {
+    color: #64748b;
+}
+
+.connection {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.success {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.error {
+    color: #dc2626;
+    font-weight: bold;
+}
