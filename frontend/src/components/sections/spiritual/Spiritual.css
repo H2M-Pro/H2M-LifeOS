@@ -1,0 +1,540 @@
+
+/* =========================================
+   SPIRITUAL LIFE WORKSPACE
+========================================= */
+
+.spiritual-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.spiritual-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.spiritual-header h1 {
+  margin: 10px 0;
+  font-size: clamp(26px, 4vw, 34px);
+  color: var(--text-primary);
+}
+
+.spiritual-header p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.spiritual-year {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  padding: 16px 24px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.spiritual-year span {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.spiritual-year strong {
+  font-size: 27px;
+  color: #2563eb;
+}
+
+/* =========================================
+   SHEKINAH VISION
+========================================= */
+
+.shekinah-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 36px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #0b1f3a, #173d70);
+  color: white;
+  overflow: hidden;
+}
+
+.shekinah-content {
+  max-width: 680px;
+}
+
+.shekinah-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #93c5fd;
+  font-weight: 700;
+}
+
+.shekinah-content h2 {
+  font-size: clamp(30px, 5vw, 44px);
+  margin: 14px 0 4px;
+}
+
+.shekinah-content h3 {
+  color: #bfdbfe;
+  font-size: 19px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.shekinah-content p {
+  color: #dbeafe;
+  line-height: 1.8;
+}
+
+.shekinah-scriptures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.shekinah-scriptures span {
+  padding: 8px 12px;
+  border: 1px solid #ffffff40;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.shekinah-symbol {
+  font-size: 110px;
+  color: #93c5fd;
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.spiritual-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.spiritual-section-heading h2 {
+  color: var(--text-primary);
+  margin: 8px 0;
+  font-size: 24px;
+}
+
+.spiritual-section-heading p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.objective-count {
+  font-size: 11px;
+  color: #2563eb;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* =========================================
+   OBJECTIVE ACTIONS
+========================================= */
+
+.objective-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.add-objective-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.add-objective-btn:hover {
+  background: #1d4ed8;
+}
+
+/* =========================================
+   OBJECTIVE FORM
+========================================= */
+
+.objective-form {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.objective-form h3 {
+  color: var(--text-primary);
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.objective-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.objective-form input,
+.objective-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 400;
+}
+
+.objective-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.objective-form input:focus,
+.objective-form textarea:focus {
+  outline: 2px solid #2563eb;
+  border-color: #2563eb;
+}
+
+.objective-form-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.objective-form-actions button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.save-objective-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.save-objective-btn:hover {
+  background: #1d4ed8;
+}
+
+.cancel-objective-btn {
+  background: var(--border-color);
+  color: var(--text-primary);
+}
+
+/* =========================================
+   OBJECTIVE CARDS
+========================================= */
+
+.spiritual-objectives-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.spiritual-objective-card {
+  min-width: 0;
+  padding: 22px;
+  border-radius: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  position: relative;
+  isolation: isolate;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.spiritual-objective-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+}
+
+.objective-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.objective-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  background: #2563eb18;
+  color: #2563eb;
+  border-radius: 12px;
+  font-size: 23px;
+}
+
+.objective-number {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.spiritual-objective-card h3 {
+  color: var(--text-primary);
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.objective-subtitle {
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.spiritual-objective-card p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  min-height: 65px;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+
+.objective-scripture {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 14px;
+  flex-wrap: wrap;
+}
+
+.objective-scripture span {
+  font-size: 9px;
+  color: var(--text-secondary);
+}
+
+.objective-scripture strong {
+  color: #2563eb;
+  font-size: 11px;
+}
+
+/* =========================================
+   EDIT AND DELETE BUTTONS
+========================================= */
+
+.objective-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  position: relative;
+  z-index: 10;
+}
+
+.objective-card-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 75px;
+  padding: 9px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  pointer-events: auto;
+  position: relative;
+  z-index: 11;
+  transition: all 0.2s ease;
+}
+
+.edit-objective-btn:hover {
+  background: #2563eb;
+  color: white !important;
+  border-color: #2563eb !important;
+}
+
+.delete-objective-btn {
+  color: #dc2626 !important;
+  border-color: #dc2626 !important;
+}
+
+.delete-objective-btn:hover {
+  background: #dc2626;
+  color: white !important;
+}
+
+/* EMPTY STATE */
+
+.empty-objectives {
+  grid-column: 1 / -1;
+  padding: 30px;
+  text-align: center;
+  color: var(--text-secondary);
+  background: var(--card-bg);
+  border: 1px dashed var(--border-color);
+  border-radius: 12px;
+}
+
+/* =========================================
+   QUARTERLY STRATEGY
+========================================= */
+
+.spiritual-quarter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.spiritual-quarter-card {
+  padding: 20px;
+  border-radius: 13px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+}
+
+.spiritual-quarter-card > span {
+  color: #2563eb;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.spiritual-quarter-card small {
+  display: block;
+  color: var(--text-secondary);
+  margin: 8px 0 14px;
+}
+
+.spiritual-quarter-card h3 {
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   CLOSING VISION
+========================================= */
+
+.spiritual-closing {
+  padding: 30px;
+  text-align: center;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+}
+
+.spiritual-closing h2 {
+  color: var(--text-primary);
+  font-size: 22px;
+}
+
+.spiritual-closing p {
+  color: #2563eb;
+  font-weight: 700;
+  margin: 10px 0;
+}
+
+.spiritual-closing span {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+  .spiritual-objectives-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .spiritual-quarter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .spiritual-header {
+    align-items: flex-start;
+  }
+
+  .spiritual-year {
+    padding: 12px;
+  }
+
+  .shekinah-section {
+    padding: 24px;
+  }
+
+  .shekinah-symbol {
+    display: none;
+  }
+
+  .spiritual-objectives-grid,
+  .spiritual-quarter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .spiritual-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .objective-actions {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .objective-count {
+    display: inline-block;
+  }
+
+  .objective-form {
+    padding: 16px;
+  }
+
+  .objective-form-actions {
+    flex-wrap: wrap;
+  }
+
+  .objective-card-actions {
+    flex-wrap: wrap;
+  }
+}

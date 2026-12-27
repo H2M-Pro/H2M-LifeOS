@@ -1,67 +1,56 @@
+
 import { useEffect, useState } from "react";
-import { checkBackendHealth } from "./services/api";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+
+import DashboardLayout from "./components/layouts/DashboardLayout";
+
+import Dashboard from "./components/pages/Dashboard";
+import Goals from "./components/sections/goals/Goals";
+import Planning from "./components/sections/planning/Planning";
+import Academics from "./components/sections/academics/Academics";
+import Skills from "./components/sections/skills/Skills";
+import Finance from "./components/sections/finance/Finance";
+import Spiritual from "./components/sections/spiritual/Spiritual";
+import Health from "./components/sections/health/Health";
+import Reports from "./components/sections/reports/Reports";
+
 import "./App.css";
 
 function App() {
+  const [theme, setTheme] = useState(
+    localStorage.getItem("lifeos-theme") || "light"
+  );
 
-    const [message, setMessage] = useState("");
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
+  useEffect(() => {
+    localStorage.setItem("lifeos-theme", theme);
+  }, [theme]);
 
-    useEffect(() => {
+  return (
+    <BrowserRouter>
+      <DashboardLayout theme={theme} setTheme={setTheme}>
+        <Routes>
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
 
-        async function connectBackend() {
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/goals" element={<Goals />} />
+          <Route path="/planning" element={<Planning />} />
+          <Route path="/academics" element={<Academics />} />
+          <Route path="/skills" element={<Skills />} />
+          <Route path="/finance" element={<Finance />} />
+          <Route path="/spiritual" element={<Spiritual />} />
+          <Route path="/health" element={<Health />} />
+          <Route path="/reports" element={<Reports />} />
 
-            try {
-
-                const result = await checkBackendHealth();
-
-                setMessage(result);
-
-            } catch (err) {
-
-                setError(err.message);
-
-            } finally {
-
-                setLoading(false);
-
-            }
-        }
-
-        connectBackend();
-
-    }, []);
-
-    return (
-        <div className="app">
-
-            <h1>H2M LifeOS</h1>
-
-            <p>Rooted in God. Disciplined in Growth. Established for Impact.</p>
-
-            <div className="connection">
-
-                <h2>Backend Connection</h2>
-
-                {loading && <p>Connecting to Java backend...</p>}
-
-                {!loading && message && (
-                    <p className="success">
-                        {message}
-                    </p>
-                )}
-
-                {!loading && error && (
-                    <p className="error">
-                        Connection failed: {error}
-                    </p>
-                )}
-
-            </div>
-
-        </div>
-    );
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+        </Routes>
+      </DashboardLayout>
+    </BrowserRouter>
+  );
 }
 
 export default App;
