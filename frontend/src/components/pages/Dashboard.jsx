@@ -1,7 +1,32 @@
-import TypewriterText from "../common/TypewriterText";  
+
+import { useEffect, useState } from "react";
+import TypewriterText from "../common/TypewriterText";
 import { Link } from "react-router-dom";
 
+function getTimeRemaining() {
+  const now = new Date();
+  const deadline = new Date(2028, 0, 1, 0, 0, 0);
+  const difference = Math.max(0, deadline.getTime() - now.getTime());
+
+  return {
+    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((difference / (1000 * 60)) % 60),
+    seconds: Math.floor((difference / 1000) % 60),
+  };
+}
+
 function Dashboard() {
+  const [timeRemaining, setTimeRemaining] = useState(getTimeRemaining);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTimeRemaining(getTimeRemaining());
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   const overviewCards = [
     {
       title: "Spiritual Life",
@@ -66,13 +91,18 @@ function Dashboard() {
 
       {/* WELCOME SECTION */}
       <section className="dashboard-welcome">
-        <div>
-          <span className="section-eyebrow">MY JOURNEY 2027</span>
+
+        <div className="welcome-message">
+          <span className="section-eyebrow">
+            MY JOURNEY 2027
+          </span>
 
           <h2>
-            Welcome {" "}<TypewriterText text="Humphrey Heavenlight"
-            speed={150}
-            pause={2500}
+            Welcome{" "}
+            <TypewriterText
+              text="Humphrey"
+              speed={150}
+              pause={2500}
             />
           </h2>
 
@@ -82,10 +112,80 @@ function Dashboard() {
           </p>
         </div>
 
-        <div className="welcome-year">
-          <span>YEAR</span>
-          <strong>2027</strong>
+        {/* UNIFIED YEAR AND COUNTDOWN CONTAINER */}
+        <div className="welcome-year-container">
+
+          {/* ANIMATED YEAR AREA */}
+          <div className="welcome-year-wrapper">
+
+            {/* FLOATING BUBBLES */}
+            <div className="year-bubbles">
+              {Array.from({ length: 9 }, (_, index) => (
+                <span key={index}></span>
+              ))}
+            </div>
+
+            {/* YEAR BADGE */}
+            <div className="welcome-year">
+              <span>YEAR</span>
+              <strong>2027</strong>
+            </div>
+
+          </div>
+
+          {/* DIVIDER */}
+          <div className="year-countdown-divider"></div>
+
+          {/* COUNTDOWN */}
+          <div className="year-countdown">
+
+            <span className="countdown-label">
+              TIME REMAINING
+            </span>
+
+            <div className="countdown-main">
+              <strong className="countdown-days">
+                {timeRemaining.days}
+              </strong>
+
+              <span className="countdown-days-label">
+                DAYS
+              </span>
+            </div>
+
+            <div className="countdown-details">
+
+              <div>
+                <strong>
+                  {String(timeRemaining.hours).padStart(2, "0")}
+                </strong>
+                <span>HRS</span>
+              </div>
+
+              <div>
+                <strong>
+                  {String(timeRemaining.minutes).padStart(2, "0")}
+                </strong>
+                <span>MIN</span>
+              </div>
+
+              <div>
+                <strong>
+                  {String(timeRemaining.seconds).padStart(2, "0")}
+                </strong>
+                <span>SEC</span>
+              </div>
+
+            </div>
+
+            <span className="countdown-deadline">
+              Until 31 December 2027
+            </span>
+
+          </div>
+
         </div>
+
       </section>
 
       {/* LIFE OVERVIEW */}
@@ -123,19 +223,27 @@ function Dashboard() {
         </div>
 
       </section>
+
       {/* DIRECTION SECTION */}
       <section className="dashboard-focus">
+
         <div>
-          <span className="section-eyebrow">MY DIRECTION</span>
+          <span className="section-eyebrow">
+            MY DIRECTION
+          </span>
 
           <h2>Build with intention.</h2>
+
           <p>
             Turn annual objectives into quarterly milestones,
             monthly targets, weekly priorities and daily actions.
           </p>
         </div>
+
       </section>
+
     </div>
   );
 }
+
 export default Dashboard;

@@ -1,5 +1,30 @@
+/* =================================
+   GLOBAL RESET
+================================= */
 
-/* THEME VARIABLES */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* =================================
+   THEME VARIABLES
+================================= */
 
 .app {
   --primary: #2563EB;
@@ -24,7 +49,9 @@
   --border: #263B56;
 }
 
-/* NAVIGATION */
+/* =================================
+   NAVIGATION
+================================= */
 
 .navbar {
   height: 76px;
@@ -55,6 +82,7 @@
   display: block;
   border-radius: 8px;
 }
+
 .brand-name {
   letter-spacing: -0.5px;
 }
@@ -70,6 +98,7 @@
   font-size: 13px;
   font-weight: 600;
   transition: color 0.2s;
+  text-decoration: none;
 }
 
 .nav-links a:hover {
@@ -79,14 +108,20 @@
 .theme-toggle {
   width: 40px;
   height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface);
   color: var(--text);
   font-size: 21px;
+  cursor: pointer;
 }
 
-/* MAIN BODY */
+/* =================================
+   MAIN BODY
+================================= */
 
 .main-content {
   max-width: 1200px;
@@ -148,7 +183,9 @@
   color: var(--primary);
 }
 
-/* OVERVIEW CARDS */
+/* =================================
+   OVERVIEW CARDS
+================================= */
 
 .overview-section {
   margin-bottom: 55px;
@@ -220,7 +257,9 @@
   line-height: 1.6;
 }
 
-/* FOCUS SECTION */
+/* =================================
+   FOCUS SECTION
+================================= */
 
 .focus-section {
   background: var(--surface);
@@ -242,13 +281,16 @@
   border-radius: 9px;
   font-size: 13px;
   font-weight: 600;
+  cursor: pointer;
 }
 
 .primary-button:hover {
   background: #1D4ED8;
 }
 
-/* FOOTER */
+/* =================================
+   FOOTER
+================================= */
 
 .footer {
   padding: 25px 20px;
@@ -258,7 +300,9 @@
   font-size: 11px;
 }
 
-/* TABLET */
+/* =================================
+   TABLET
+================================= */
 
 @media (max-width: 900px) {
   .overview-grid {
@@ -274,7 +318,9 @@
   }
 }
 
-/* MOBILE */
+/* =================================
+   MOBILE
+================================= */
 
 @media (max-width: 650px) {
   .navbar {
@@ -333,6 +379,7 @@
 
 .app-layout {
   --sidebar-width: 260px;
+
   min-height: 100vh;
   display: flex;
   background: #f8fafc;
@@ -345,7 +392,9 @@
   color: #f8fafc;
 }
 
-/* SIDEBAR */
+/* =================================
+   SIDEBAR
+================================= */
 
 .sidebar {
   width: var(--sidebar-width);
@@ -396,7 +445,9 @@
   color: #64748b;
 }
 
-/* NAVIGATION */
+/* =================================
+   SIDEBAR NAVIGATION
+================================= */
 
 .sidebar-navigation {
   padding-top: 28px;
@@ -447,7 +498,9 @@
   text-align: center;
 }
 
-/* SIDEBAR FOOTER */
+/* =================================
+   SIDEBAR FOOTER
+================================= */
 
 .sidebar-footer {
   margin-top: auto;
@@ -463,7 +516,9 @@
   color: #94a3b8;
 }
 
-/* MAIN CONTENT */
+/* =================================
+   MAIN CONTENT
+================================= */
 
 .main-wrapper {
   width: calc(100% - var(--sidebar-width));
@@ -498,7 +553,9 @@
   color: #64748b;
 }
 
-.theme-toggle {
+/* Theme toggle used by the application topbar */
+
+.app-layout .theme-toggle {
   width: 40px;
   height: 40px;
   padding: 0;
@@ -514,7 +571,7 @@
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.theme-toggle:hover {
+.app-layout .theme-toggle:hover {
   background: #f1f5f9;
 }
 
@@ -533,7 +590,9 @@
   margin: 0 auto;
 }
 
-/* MOBILE NAVIGATION */
+/* =================================
+   MOBILE NAVIGATION
+================================= */
 
 .mobile-menu-button {
   display: none;
@@ -549,7 +608,9 @@
   display: none;
 }
 
-/* RESPONSIVE DESIGN */
+/* =================================
+   RESPONSIVE APPLICATION LAYOUT
+================================= */
 
 @media (max-width: 900px) {
   .sidebar {
@@ -627,6 +688,10 @@
   color: #ffffff;
 }
 
+.welcome-message {
+  min-width: 0;
+}
+
 .section-eyebrow {
   font-size: 10px;
   font-weight: 700;
@@ -645,15 +710,61 @@
   color: #dbeafe;
 }
 
+/* =================================
+   YEAR AND COUNTDOWN CONTAINER
+================================= */
+
+.welcome-year-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   H2M LIFEOS - ANIMATED 2027 YEAR
+========================================= */
+
+.welcome-year-wrapper {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  isolation: isolate;
+}
+
+/* =================================
+   YEAR BADGE
+================================= */
+
 .welcome-year {
   min-width: 110px;
+  width: 110px;
   height: 110px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+  z-index: 3;
+
+  border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+
+  animation:
+    yearFloat 3s ease-in-out infinite,
+    yearGlow 3s ease-in-out infinite;
+
+  transition: transform 0.3s ease;
 }
 
 .welcome-year span {
@@ -666,12 +777,249 @@
   margin-top: 5px;
 }
 
-/* OVERVIEW */
+.welcome-year:hover {
+  transform: scale(1.07);
+}
+
+@keyframes yearFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes yearGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 8px rgba(255, 255, 255, 0.10),
+      0 0 15px rgba(96, 165, 250, 0.10);
+  }
+
+  50% {
+    box-shadow:
+      0 0 15px rgba(255, 255, 255, 0.30),
+      0 0 30px rgba(96, 165, 250, 0.50);
+  }
+}
+
+/* =========================================
+   FLOATING BUBBLES
+========================================= */
+
+.year-bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.year-bubbles span {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  display: block;
+
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+
+  background: rgba(191, 219, 254, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+
+  box-shadow:
+    0 0 8px rgba(147, 197, 253, 0.5),
+    inset 0 0 3px rgba(255, 255, 255, 0.8);
+
+  opacity: 0;
+  animation: bubbleRise 4.5s linear infinite;
+}
+
+.year-bubbles span:nth-child(1) {
+  left: 5%;
+  width: 6px;
+  height: 6px;
+  animation-delay: 0s;
+}
+
+.year-bubbles span:nth-child(2) {
+  left: 22%;
+  width: 10px;
+  height: 10px;
+  animation-delay: 1s;
+}
+
+.year-bubbles span:nth-child(3) {
+  left: 40%;
+  width: 5px;
+  height: 5px;
+  animation-delay: 2s;
+}
+
+.year-bubbles span:nth-child(4) {
+  left: 60%;
+  width: 9px;
+  height: 9px;
+  animation-delay: 0.7s;
+}
+
+.year-bubbles span:nth-child(5) {
+  left: 80%;
+  width: 6px;
+  height: 6px;
+  animation-delay: 1.7s;
+}
+
+.year-bubbles span:nth-child(6) {
+  left: 92%;
+  width: 11px;
+  height: 11px;
+  animation-delay: 2.5s;
+}
+
+.year-bubbles span:nth-child(7) {
+  left: 32%;
+  width: 7px;
+  height: 7px;
+  animation-delay: 3.2s;
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.4);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translateY(-55px) translateX(8px) scale(1);
+    opacity: 0.75;
+  }
+
+  80% {
+    opacity: 0.45;
+  }
+
+  100% {
+    transform: translateY(-125px) translateX(-8px) scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* =================================
+   2027 YEAR COUNTDOWN
+================================= */
+
+.year-countdown {
+  width: 180px;
+  padding: 14px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+
+  text-align: center;
+
+  animation: countdownGlow 4s ease-in-out infinite;
+  transition: border-color 0.3s ease;
+}
+
+.year-countdown:hover {
+  border-color: rgba(191, 219, 254, 0.65);
+}
+
+.countdown-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  color: #bfdbfe;
+}
+
+.countdown-days {
+  font-size: 42px;
+  line-height: 1.1;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-days-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #dbeafe;
+}
+
+.countdown-details {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.countdown-details div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.countdown-details strong {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.countdown-details span {
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #bfdbfe;
+}
+
+.countdown-deadline {
+  margin-top: 8px;
+  font-size: 9px;
+  color: #dbeafe;
+}
+
+@keyframes countdownGlow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(96, 165, 250, 0.08);
+  }
+
+  50% {
+    box-shadow:
+      0 0 15px rgba(96, 165, 250, 0.15),
+      0 0 25px rgba(96, 165, 250, 0.15);
+  }
+}
+
+/* =================================
+   DASHBOARD OVERVIEW
+================================= */
 
 .dashboard-section {
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+.dashboard-section .section-heading {
+  margin-bottom: 0;
 }
 
 .section-heading h2 {
@@ -688,27 +1036,35 @@
   color: #94a3b8;
 }
 
-.overview-grid {
+.dashboard-section .overview-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
-.overview-card {
+.dashboard-section .overview-card {
   min-height: 170px;
   padding: 22px;
+
   border: 1px solid #e2e8f0;
   border-radius: 12px;
+
   background: #ffffff;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  text-decoration: none;
+  color: inherit;
 }
 
-.overview-card:hover {
+.dashboard-section .overview-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 25px rgba(15, 23, 42, 0.07);
 }
 
-.dark .overview-card {
+.dark .dashboard-section .overview-card {
   background: #0b1f3a;
   border-color: #1e3552;
 }
@@ -716,27 +1072,30 @@
 .overview-icon {
   width: 38px;
   height: 38px;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   border-radius: 9px;
   font-size: 20px;
+
   background: #eff6ff;
   color: #2563eb;
 }
 
-.overview-card h3 {
+.dashboard-section .overview-card h3 {
   font-size: 15px;
   margin: 15px 0 7px;
 }
 
-.overview-card p {
+.dashboard-section .overview-card p {
   font-size: 12px;
   color: #64748b;
   margin-bottom: 16px;
 }
 
-.dark .overview-card p {
+.dark .dashboard-section .overview-card p {
   color: #94a3b8;
 }
 
@@ -746,7 +1105,9 @@
   color: #2563eb;
 }
 
-/* CARD VARIATIONS */
+/* =================================
+   CARD VARIATIONS
+================================= */
 
 .overview-card.purple .overview-icon {
   background: #f3e8ff;
@@ -763,12 +1124,16 @@
   color: #c2410c;
 }
 
-/* FOCUS SECTION */
+/* =================================
+   DASHBOARD FOCUS SECTION
+================================= */
 
 .dashboard-focus {
   padding: 28px;
+
   border: 1px solid #e2e8f0;
   border-radius: 12px;
+
   background: #ffffff;
 }
 
@@ -793,42 +1158,9 @@
   color: #94a3b8;
 }
 
-/* RESPONSIVE DASHBOARD */
-
-@media (max-width: 650px) {
-  .dashboard-welcome {
-    padding: 25px;
-    min-height: 180px;
-  }
-
-  .dashboard-welcome h2 {
-    font-size: 21px;
-  }
-
-  .welcome-year {
-    min-width: 75px;
-    height: 75px;
-  }
-
-  .welcome-year strong {
-    font-size: 21px;
-  }
-
-  .overview-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .overview-card {
-    min-height: 150px;
-  }
-}
-
-@media (max-width: 380px) {
-  .welcome-year {
-    display: none;
-  }
-}
-/* ACTIVE SIDEBAR NAVIGATION */
+/* =================================
+   ACTIVE SIDEBAR NAVIGATION
+================================= */
 
 .sidebar-link.active {
   background: #eff6ff;
@@ -843,7 +1175,9 @@
   border-left-color: #60a5fa;
 }
 
-/* TYPEWRITER ANIMATION */
+/* =================================
+   TYPEWRITER ANIMATION
+================================= */
 
 .typewriter-text {
   color: #2563eb;
@@ -865,7 +1199,6 @@
     visibility: hidden;
   }
 }
-
 
 /* =================================
    H2M LIFEOS CUSTOM DIALOG THEME
@@ -904,4 +1237,129 @@
 
 .app-layout .h2m-toast-close {
   color: var(--dialog-muted);
+}
+
+/* =================================
+   RESPONSIVE DASHBOARD
+================================= */
+
+@media (max-width: 650px) {
+  .dashboard-welcome {
+    padding: 25px;
+    min-height: 180px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dashboard-welcome h2 {
+    font-size: 21px;
+  }
+
+  .welcome-year-container {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .welcome-year-wrapper {
+    width: 95px;
+    height: 95px;
+  }
+
+  .welcome-year {
+    min-width: 75px;
+    width: 75px;
+    height: 75px;
+  }
+
+  .welcome-year strong {
+    font-size: 21px;
+  }
+
+  .year-countdown {
+    width: min(180px, calc(100% - 107px));
+  }
+
+  .countdown-days {
+    font-size: 34px;
+  }
+
+  .countdown-details {
+    gap: 12px;
+  }
+
+  .year-bubbles span {
+    animation-duration: 4s;
+  }
+
+  .dashboard-section .overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-section .overview-card {
+    min-height: 150px;
+  }
+}
+
+@media (max-width: 380px) {
+  .dashboard-welcome {
+    padding: 20px;
+  }
+
+  .welcome-year-container {
+    gap: 8px;
+  }
+
+  .welcome-year-wrapper {
+    width: 80px;
+    height: 80px;
+  }
+
+  .welcome-year {
+    min-width: 65px;
+    width: 65px;
+    height: 65px;
+  }
+
+  .welcome-year strong {
+    font-size: 19px;
+  }
+
+  .year-countdown {
+    width: calc(100% - 88px);
+    padding: 12px 6px;
+  }
+
+  .countdown-days {
+    font-size: 30px;
+  }
+
+  .countdown-details {
+    gap: 9px;
+  }
+
+  .countdown-details strong {
+    font-size: 13px;
+  }
+
+  .countdown-deadline {
+    font-size: 8px;
+  }
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
