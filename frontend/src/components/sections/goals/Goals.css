@@ -1,0 +1,810 @@
+
+/* =========================================
+   H2M LIFEOS — GOALS & OBJECTIVES
+   ========================================= */
+
+.goals-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 30px 50px;
+  color: var(--text-primary, #172033);
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.goals-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.goals-eyebrow {
+  display: block;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.goals-header h1 {
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 9px;
+}
+
+.goals-header p {
+  color: var(--text-secondary, #64748b);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.goals-year-badge {
+  min-width: 105px;
+  min-height: 105px;
+  border-radius: 20px;
+  background: #0b1f3a;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.goals-year-badge span {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.goals-year-badge strong {
+  font-size: 28px;
+}
+
+/* =========================================
+   ANNUAL THEME
+   ========================================= */
+
+.goals-theme {
+  padding: 30px;
+  background: linear-gradient(120deg, #0b1f3a, #17477d);
+  border-radius: 16px;
+  color: white;
+  margin-bottom: 28px;
+}
+
+.goals-theme > span {
+  color: #bfdbfe;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.goals-theme h2 {
+  font-size: 23px;
+  line-height: 1.5;
+  margin: 13px 0;
+}
+
+.goals-theme p {
+  color: #dbeafe;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   SECTION HEADINGS
+   ========================================= */
+
+.goals-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.goals-section-heading > span {
+  color: #2563eb;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.goals-section-heading h2 {
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.goals-section-heading p {
+  color: var(--text-secondary, #64748b);
+  font-size: 12px;
+}
+
+/* =========================================
+   VISION
+   ========================================= */
+
+.goals-vision {
+  padding: 25px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  background: var(--card-background, #ffffff);
+  border-radius: 14px;
+  margin-bottom: 28px;
+}
+
+.goals-vision > p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--text-secondary, #64748b);
+  margin-bottom: 13px;
+}
+
+.goals-vision > p:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   STATISTICS
+   ========================================= */
+
+.goals-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.goal-stat-card {
+  padding: 20px;
+  border-radius: 13px;
+  background: var(--card-background, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+}
+
+.goal-stat-card span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary, #64748b);
+  margin-bottom: 12px;
+}
+
+.goal-stat-card strong {
+  display: block;
+  font-size: 27px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
+.goal-stat-card small {
+  font-size: 10px;
+  color: var(--text-secondary, #64748b);
+}
+
+/* =========================================
+   PROGRESS
+   ========================================= */
+
+.goals-progress-section {
+  padding: 24px;
+  background: var(--card-background, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 14px;
+  margin-bottom: 35px;
+}
+
+.goals-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.goals-progress-heading h2 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.goals-progress-heading p {
+  font-size: 12px;
+  color: var(--text-secondary, #64748b);
+}
+
+.goals-progress-heading > strong {
+  font-size: 23px;
+  color: #2563eb;
+}
+
+.goals-progress-track,
+.goal-mini-progress > div {
+  height: 9px;
+  background: var(--border-color, #e2e8f0);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.goals-progress-fill,
+.goal-mini-progress > div > span {
+  display: block;
+  height: 100%;
+  background: #2563eb;
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.goals-reset-button {
+  border: none;
+  background: transparent;
+  color: #dc2626;
+  font-size: 11px;
+  margin-top: 14px;
+  padding: 5px 0;
+}
+
+/* =========================================
+   GOALS LIST
+   ========================================= */
+
+.goals-list-section {
+  margin-bottom: 35px;
+}
+
+.goals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.goal-card {
+  background: var(--card-background, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.goal-card.expanded {
+  border-color: #93c5fd;
+}
+
+.goal-card-header {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  width: 100%;
+  padding: 20px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.goal-number {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: #eff6ff;
+  color: #2563eb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.goal-card-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.goal-card-title > span {
+  color: #2563eb;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.goal-card-title h3 {
+  font-size: 14px;
+  margin: 6px 0 12px;
+}
+
+.goal-mini-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.goal-mini-progress > div {
+  width: 100%;
+  max-width: 180px;
+  height: 5px;
+}
+
+.goal-mini-progress small {
+  color: var(--text-secondary, #64748b);
+  font-size: 10px;
+}
+
+.goal-expand-icon {
+  font-size: 24px;
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.goal-card-content {
+  padding: 0 22px 24px;
+  border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+/* =========================================
+   GOAL INFORMATION
+   ========================================= */
+
+.goal-information {
+  padding-top: 20px;
+}
+
+.goal-information h4,
+.goal-objectives h4,
+.goal-milestones h4 {
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+.goal-information p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--text-secondary, #64748b);
+}
+
+/* =========================================
+   OBJECTIVES
+   ========================================= */
+
+.goal-objectives {
+  margin-top: 23px;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--section-background, #f8fafc);
+}
+
+.goal-subheading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.goal-subheading span {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.goal-objective-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  cursor: pointer;
+}
+
+.goal-objective-item:last-child {
+  border-bottom: none;
+}
+
+.goal-objective-item input {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: #2563eb;
+  flex-shrink: 0;
+}
+
+.goal-objective-item span {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-primary, #172033);
+}
+
+.goal-objective-item input:checked + span {
+  text-decoration: line-through;
+  color: var(--text-secondary, #64748b);
+}
+
+/* =========================================
+   MILESTONES
+   ========================================= */
+
+.goal-milestones {
+  margin-top: 24px;
+}
+
+.goal-milestone {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border-color, #e2e8f0);
+}
+
+.goal-milestone:last-child {
+  border-bottom: none;
+}
+
+.milestone-quarter {
+  min-width: 85px;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.goal-milestone p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-secondary, #64748b);
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.goals-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+.goals-footer p {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.goals-footer span {
+  font-size: 10px;
+  color: var(--text-secondary, #64748b);
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   DARK THEME
+   Uses the actual DashboardLayout class:
+   <div className="app-layout dark">
+   ========================================= */
+
+.app-layout.dark .goals-page {
+  color: #F1F5F9;
+}
+
+/* Header */
+
+.app-layout.dark .goals-eyebrow {
+  color: #93C5FD;
+}
+
+.app-layout.dark .goals-header h1,
+.app-layout.dark .goals-section-heading h2,
+.app-layout.dark .goals-progress-heading h2,
+.app-layout.dark .goal-card-title h3,
+.app-layout.dark .goal-information h4,
+.app-layout.dark .goal-objectives h4,
+.app-layout.dark .goal-milestones h4,
+.app-layout.dark .goals-footer p {
+  color: #F8FAFC;
+}
+
+.app-layout.dark .goals-header p,
+.app-layout.dark .goals-section-heading p {
+  color: #CBD5E1;
+}
+
+/* Year badge */
+
+.app-layout.dark .goals-year-badge {
+  background: #1E3A5F;
+  color: #FFFFFF;
+}
+
+/* Annual theme */
+
+.app-layout.dark .goals-theme {
+  background: linear-gradient(120deg, #102442, #1E40AF);
+  color: #FFFFFF;
+}
+
+.app-layout.dark .goals-theme > span {
+  color: #BFDBFE;
+}
+
+.app-layout.dark .goals-theme h2 {
+  color: #FFFFFF;
+}
+
+.app-layout.dark .goals-theme p {
+  color: #E2E8F0;
+}
+
+/* Vision card */
+
+.app-layout.dark .goals-vision {
+  background: #1E293B;
+  border-color: #475569;
+}
+
+.app-layout.dark .goals-vision > p {
+  color: #CBD5E1;
+}
+
+/* Statistics cards */
+
+.app-layout.dark .goal-stat-card {
+  background: #1E293B;
+  border-color: #475569;
+}
+
+.app-layout.dark .goal-stat-card span,
+.app-layout.dark .goal-stat-card small {
+  color: #CBD5E1;
+}
+
+.app-layout.dark .goal-stat-card strong {
+  color: #F8FAFC;
+}
+
+/* Progress section */
+
+.app-layout.dark .goals-progress-section {
+  background: #1E293B;
+  border-color: #475569;
+}
+
+.app-layout.dark .goals-progress-heading h2 {
+  color: #F8FAFC;
+}
+
+.app-layout.dark .goals-progress-heading p {
+  color: #CBD5E1;
+}
+
+.app-layout.dark .goals-progress-heading > strong {
+  color: #60A5FA;
+}
+
+.app-layout.dark .goals-progress-track,
+.app-layout.dark .goal-mini-progress > div {
+  background: #475569;
+}
+
+.app-layout.dark .goals-progress-fill,
+.app-layout.dark .goal-mini-progress > div > span {
+  background: #60A5FA;
+}
+
+.app-layout.dark .goals-reset-button {
+  color: #FCA5A5;
+}
+
+/* Goal cards */
+
+.app-layout.dark .goal-card {
+  background: #1E293B;
+  border-color: #475569;
+}
+
+.app-layout.dark .goal-card.expanded {
+  border-color: #60A5FA;
+}
+
+.app-layout.dark .goal-card-header {
+  background: #1E293B;
+  color: #F8FAFC;
+}
+
+.app-layout.dark .goal-card-header:hover {
+  background: #29384D;
+}
+
+.app-layout.dark .goal-number {
+  background: #1E3A5F;
+  color: #BFDBFE;
+}
+
+.app-layout.dark .goal-card-title > span {
+  color: #93C5FD;
+}
+
+.app-layout.dark .goal-card-title h3 {
+  color: #F8FAFC;
+}
+
+.app-layout.dark .goal-mini-progress small {
+  color: #CBD5E1;
+}
+
+.app-layout.dark .goal-expand-icon {
+  color: #93C5FD;
+}
+
+.app-layout.dark .goal-card-content {
+  border-top-color: #475569;
+}
+
+/* Goal information */
+
+.app-layout.dark .goal-information h4 {
+  color: #93C5FD;
+}
+
+.app-layout.dark .goal-information p {
+  color: #CBD5E1;
+}
+
+/* Objectives */
+
+.app-layout.dark .goal-objectives {
+  background: #0F172A;
+}
+
+.app-layout.dark .goal-subheading h4 {
+  color: #F8FAFC;
+}
+
+.app-layout.dark .goal-subheading span {
+  color: #93C5FD;
+}
+
+.app-layout.dark .goal-objective-item {
+  border-bottom-color: #334155;
+}
+
+.app-layout.dark .goal-objective-item span {
+  color: #E2E8F0;
+}
+
+.app-layout.dark .goal-objective-item input {
+  accent-color: #60A5FA;
+}
+
+.app-layout.dark .goal-objective-item input:checked + span {
+  color: #94A3B8;
+}
+
+/* Milestones */
+
+.app-layout.dark .goal-milestones h4 {
+  color: #93C5FD;
+}
+
+.app-layout.dark .goal-milestone {
+  border-bottom-color: #334155;
+}
+
+.app-layout.dark .milestone-quarter {
+  color: #93C5FD;
+}
+
+.app-layout.dark .goal-milestone p {
+  color: #CBD5E1;
+}
+
+/* Footer */
+
+.app-layout.dark .goals-footer {
+  border-top-color: #475569;
+}
+
+.app-layout.dark .goals-footer p {
+  color: #E2E8F0;
+}
+
+.app-layout.dark .goals-footer span {
+  color: #94A3B8;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 850px) {
+  .goals-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .goals-page {
+    padding: 20px 15px 35px;
+  }
+
+  .goals-header {
+    align-items: flex-start;
+  }
+
+  .goals-header h1 {
+    font-size: 24px;
+  }
+
+  .goals-year-badge {
+    min-width: 75px;
+    min-height: 75px;
+    border-radius: 13px;
+  }
+
+  .goals-year-badge strong {
+    font-size: 21px;
+  }
+
+  .goals-theme {
+    padding: 23px 19px;
+  }
+
+  .goals-theme h2 {
+    font-size: 18px;
+  }
+
+  .goals-vision {
+    padding: 19px;
+  }
+
+  .goals-stats {
+    gap: 10px;
+  }
+
+  .goal-stat-card {
+    padding: 15px;
+  }
+
+  .goal-stat-card strong {
+    font-size: 23px;
+  }
+
+  .goal-card-header {
+    padding: 16px 13px;
+    gap: 11px;
+  }
+
+  .goal-card-title h3 {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .goal-card-content {
+    padding: 0 14px 20px;
+  }
+
+  .goal-objectives {
+    padding: 15px;
+  }
+
+  .goal-subheading {
+    flex-direction: column;
+  }
+
+  .goal-milestone {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .goals-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .goals-progress-fill,
+  .goal-mini-progress > div > span {
+    transition: none;
+  }
+}
