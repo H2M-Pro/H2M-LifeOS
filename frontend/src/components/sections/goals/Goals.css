@@ -808,3 +808,2329 @@
     transition: none;
   }
 }
+
+/* =========================================
+   FOLLOW-UP REGISTER
+========================================= */
+
+.follow-up-section {
+  margin: 45px 0 35px;
+}
+
+.follow-up-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.follow-up-eyebrow {
+  display: block;
+  color: #2563eb;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.follow-up-heading h2 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.follow-up-heading p {
+  color: var(--text-secondary, #64748b);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.follow-up-add-button,
+.follow-up-save-button {
+  padding: 11px 17px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.follow-up-add-button:hover,
+.follow-up-save-button:hover {
+  background: #1d4ed8;
+}
+
+/* STATISTICS */
+
+.follow-up-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+  margin-bottom: 24px;
+}
+
+.follow-up-stat-card {
+  padding: 18px;
+  background: var(--card-background, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 12px;
+}
+
+.follow-up-stat-card span {
+  display: block;
+  color: var(--text-secondary, #64748b);
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+
+.follow-up-stat-card strong {
+  color: var(--text-primary, #172033);
+  font-size: 24px;
+}
+
+/* FORM */
+
+.follow-up-form {
+  padding: 24px;
+  margin-bottom: 25px;
+  background: var(--card-background, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 14px;
+}
+
+.follow-up-form-heading {
+  margin-bottom: 22px;
+}
+
+.follow-up-form-heading h3 {
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.follow-up-form-heading p {
+  font-size: 12px;
+  color: var(--text-secondary, #64748b);
+}
+
+.follow-up-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.follow-up-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.follow-up-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.follow-up-field label,
+.follow-up-filters label {
+  color: var(--text-primary, #172033);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.follow-up-field input,
+.follow-up-field select,
+.follow-up-field textarea,
+.follow-up-filters select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--border-color, #cbd5e1);
+  border-radius: 8px;
+  background: var(--section-background, #f8fafc);
+  color: var(--text-primary, #172033);
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.follow-up-field input:focus,
+.follow-up-field select:focus,
+.follow-up-field textarea:focus,
+.follow-up-filters select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.follow-up-field textarea {
+  resize: vertical;
+  min-height: 85px;
+  line-height: 1.6;
+}
+
+.follow-up-field input::placeholder,
+.follow-up-field textarea::placeholder {
+  color: #94a3b8;
+}
+
+.follow-up-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.follow-up-cancel-button {
+  padding: 10px 16px;
+  border: 1px solid var(--border-color, #cbd5e1);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary, #172033);
+  font-size: 12px;
+}
+
+/* FILTERS */
+
+.follow-up-filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.follow-up-filters > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.follow-up-records-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.follow-up-records-heading h3 {
+  font-size: 16px;
+}
+
+.follow-up-records-heading span {
+  color: var(--text-secondary, #64748b);
+  font-size: 11px;
+}
+
+/* EMPTY STATE */
+
+.follow-up-empty {
+  padding: 40px 20px;
+  text-align: center;
+  background: var(--card-background, #ffffff);
+  border: 1px dashed var(--border-color, #cbd5e1);
+  border-radius: 12px;
+}
+
+.follow-up-empty-icon {
+  font-size: 32px;
+  color: #2563eb;
+  margin-bottom: 12px;
+}
+
+.follow-up-empty h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.follow-up-empty p {
+  color: var(--text-secondary, #64748b);
+  font-size: 12px;
+  line-height: 1.7;
+  margin-bottom: 17px;
+}
+
+/* RECORDS */
+
+.follow-up-records {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.follow-up-record {
+  padding: 20px;
+  background: var(--card-background, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 12px;
+}
+
+.follow-up-record-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 13px;
+}
+
+.follow-up-record-date {
+  display: block;
+  color: var(--text-secondary, #64748b);
+  font-size: 10px;
+  margin-bottom: 7px;
+}
+
+.follow-up-record-top h3 {
+  font-size: 14px;
+  color: var(--text-primary, #172033);
+}
+
+.follow-up-related-goal {
+  font-size: 11px;
+  color: var(--text-secondary, #64748b);
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.follow-up-related-goal strong {
+  color: var(--text-primary, #172033);
+}
+
+.follow-up-description {
+  color: var(--text-secondary, #64748b);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.follow-up-status {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-planned {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.status-in-progress {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.status-completed {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.follow-up-extra {
+  margin-top: 14px;
+  padding: 12px;
+  background: var(--section-background, #f8fafc);
+  border-radius: 8px;
+}
+
+.follow-up-extra strong {
+  display: block;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.follow-up-extra p {
+  color: var(--text-secondary, #64748b);
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.follow-up-extra a {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.follow-up-record-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+.follow-up-record-actions button {
+  padding: 7px 12px;
+  border: 1px solid var(--border-color, #cbd5e1);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-primary, #172033);
+  font-size: 11px;
+}
+
+.follow-up-record-actions .delete-activity-button {
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+/* DARK THEME */
+
+.app-layout.dark .follow-up-section {
+  color: #f1f5f9;
+}
+
+.app-layout.dark .follow-up-eyebrow {
+  color: #93c5fd;
+}
+
+.app-layout.dark .follow-up-heading h2,
+.app-layout.dark .follow-up-form-heading h3,
+.app-layout.dark .follow-up-records-heading h3,
+.app-layout.dark .follow-up-empty h3 {
+  color: #f8fafc;
+}
+
+.app-layout.dark .follow-up-heading p,
+.app-layout.dark .follow-up-form-heading p,
+.app-layout.dark .follow-up-stat-card span,
+.app-layout.dark .follow-up-record-date,
+.app-layout.dark .follow-up-related-goal,
+.app-layout.dark .follow-up-description,
+.app-layout.dark .follow-up-extra p,
+.app-layout.dark .follow-up-records-heading span,
+.app-layout.dark .follow-up-empty p {
+  color: #cbd5e1;
+}
+
+.app-layout.dark .follow-up-stat-card,
+.app-layout.dark .follow-up-form,
+.app-layout.dark .follow-up-record,
+.app-layout.dark .follow-up-empty {
+  background: #1e293b;
+  border-color: #475569;
+}
+
+.app-layout.dark .follow-up-stat-card strong,
+.app-layout.dark .follow-up-related-goal strong,
+.app-layout.dark .follow-up-record-top h3,
+.app-layout.dark .follow-up-extra strong {
+  color: #f8fafc;
+}
+
+.app-layout.dark .follow-up-field label,
+.app-layout.dark .follow-up-filters label {
+  color: #e2e8f0;
+}
+
+.app-layout.dark .follow-up-field input,
+.app-layout.dark .follow-up-field select,
+.app-layout.dark .follow-up-field textarea,
+.app-layout.dark .follow-up-filters select {
+  background: #0f172a;
+  border-color: #475569;
+  color: #f8fafc;
+  color-scheme: dark;
+}
+
+.app-layout.dark .follow-up-field input::placeholder,
+.app-layout.dark .follow-up-field textarea::placeholder {
+  color: #94a3b8;
+}
+
+.app-layout.dark .follow-up-cancel-button {
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
+.app-layout.dark .follow-up-extra {
+  background: #0f172a;
+}
+
+.app-layout.dark .follow-up-extra a {
+  color: #93c5fd;
+}
+
+.app-layout.dark .follow-up-record-actions {
+  border-top-color: #475569;
+}
+
+.app-layout.dark .follow-up-record-actions button {
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
+.app-layout.dark .follow-up-record-actions .delete-activity-button {
+  color: #fca5a5;
+  border-color: #7f1d1d;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .follow-up-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .follow-up-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .follow-up-form {
+    padding: 17px;
+  }
+
+  .follow-up-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .follow-up-field.full-width {
+    grid-column: auto;
+  }
+
+  .follow-up-filters {
+    flex-direction: column;
+  }
+
+  .follow-up-record-top {
+    flex-direction: column;
+  }
+
+  .follow-up-record {
+    padding: 16px;
+  }
+}
+
+/* =========================================
+   WEEKLY REVIEW
+========================================= */
+
+.weekly-review-section {
+  margin-top: 42px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-color, #e5e7eb);
+}
+
+.weekly-review-heading,
+.weekly-review-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.weekly-review-eyebrow,
+.weekly-review-card-eyebrow {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.weekly-review-heading h2 {
+  margin: 9px 0;
+  font-size: 25px;
+}
+
+.weekly-review-heading p,
+.weekly-review-form-heading p,
+.weekly-review-goal-assessments > p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.weekly-review-add-button,
+.weekly-review-save-button {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+  background: #2563eb;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.weekly-review-add-button:hover,
+.weekly-review-save-button:hover {
+  background: #1d4ed8;
+}
+
+.weekly-review-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 25px 0;
+}
+
+.weekly-review-stat {
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.weekly-review-stat span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.weekly-review-stat strong {
+  color: #0f172a;
+  font-size: 23px;
+}
+
+.weekly-review-form {
+  margin: 25px 0;
+  padding: 24px;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  background: #f8fafc;
+  scroll-margin-top: 30px;
+}
+
+.weekly-review-form-heading {
+  margin-bottom: 22px;
+}
+
+.weekly-review-form-heading h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.weekly-review-date-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.weekly-review-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 19px;
+}
+
+.weekly-review-field label,
+.weekly-review-goal-row label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.weekly-review-field input:not([type="range"]),
+.weekly-review-field textarea,
+.weekly-review-goal-row select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #0f172a;
+  font: inherit;
+  font-size: 13px;
+}
+
+.weekly-review-field textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.weekly-review-field input:focus,
+.weekly-review-field textarea:focus,
+.weekly-review-goal-row select:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+.weekly-review-goal-assessments {
+  margin: 25px 0;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: white;
+}
+
+.weekly-review-goal-assessments h3 {
+  margin-top: 0;
+}
+
+.weekly-review-goal-row {
+  display: grid;
+  grid-template-columns: 1fr minmax(160px, 220px);
+  align-items: center;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.weekly-review-goal-row:last-child {
+  border-bottom: none;
+}
+
+.weekly-review-rating {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.weekly-review-rating input {
+  flex: 1;
+  accent-color: #2563eb;
+}
+
+.weekly-review-rating strong {
+  color: #2563eb;
+  font-size: 18px;
+}
+
+.weekly-review-rating span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.weekly-review-form-actions,
+.weekly-review-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.weekly-review-cancel-button,
+.weekly-review-card-actions button {
+  padding: 10px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #334155;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.weekly-review-history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 30px 0 15px;
+}
+
+.weekly-review-history-heading h3 {
+  margin: 0;
+}
+
+.weekly-review-history-heading span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.weekly-review-empty {
+  padding: 35px 20px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.weekly-review-empty p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.weekly-review-empty .weekly-review-add-button {
+  margin-top: 10px;
+}
+
+.weekly-review-history {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.weekly-review-card {
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: white;
+}
+
+.weekly-review-card-header h3 {
+  margin: 8px 0;
+  font-size: 17px;
+}
+
+.weekly-review-card-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.weekly-review-card-rating strong {
+  color: #2563eb;
+  font-size: 20px;
+}
+
+.weekly-review-card-rating span {
+  color: #64748b;
+  font-size: 11px;
+}
+
+.weekly-review-card-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.weekly-review-card-content > div {
+  padding: 14px;
+  border-radius: 9px;
+  background: #f8fafc;
+}
+
+.weekly-review-card-content h4,
+.weekly-review-saved-assessments h4 {
+  margin: 0 0 8px;
+  color: #334155;
+  font-size: 13px;
+}
+
+.weekly-review-card-content p {
+  margin: 0;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.weekly-review-saved-assessments {
+  margin-top: 20px;
+}
+
+.weekly-review-saved-assessments > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 12px;
+}
+
+.weekly-review-saved-assessments strong {
+  color: #2563eb;
+  text-align: right;
+}
+
+.weekly-review-delete-button {
+  color: #dc2626 !important;
+  border-color: #fecaca !important;
+}
+
+/* DARK THEME */
+
+.app-layout.dark .weekly-review-section {
+  border-color: #334155;
+}
+
+.app-layout.dark .weekly-review-heading h2,
+.app-layout.dark .weekly-review-history-heading h3,
+.app-layout.dark .weekly-review-form-heading h3,
+.app-layout.dark .weekly-review-card h3 {
+  color: #f1f5f9;
+}
+
+.app-layout.dark .weekly-review-heading p,
+.app-layout.dark .weekly-review-form-heading p,
+.app-layout.dark .weekly-review-goal-assessments > p {
+  color: #94a3b8;
+}
+
+.app-layout.dark .weekly-review-stat,
+.app-layout.dark .weekly-review-card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.app-layout.dark .weekly-review-stat strong {
+  color: #f1f5f9;
+}
+
+.app-layout.dark .weekly-review-form {
+  background: #172033;
+  border-color: #334155;
+}
+
+.app-layout.dark .weekly-review-field label,
+.app-layout.dark .weekly-review-goal-row label {
+  color: #cbd5e1;
+}
+
+.app-layout.dark .weekly-review-field input:not([type="range"]),
+.app-layout.dark .weekly-review-field textarea,
+.app-layout.dark .weekly-review-goal-row select,
+.app-layout.dark .weekly-review-cancel-button,
+.app-layout.dark .weekly-review-card-actions button,
+.app-layout.dark .weekly-review-goal-assessments {
+  background: #0f172a;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+.app-layout.dark .weekly-review-goal-row {
+  border-color: #334155;
+}
+
+.app-layout.dark .weekly-review-card-content > div {
+  background: #0f172a;
+}
+
+.app-layout.dark .weekly-review-card-content h4,
+.app-layout.dark .weekly-review-saved-assessments h4 {
+  color: #e2e8f0;
+}
+
+.app-layout.dark .weekly-review-card-content p,
+.app-layout.dark .weekly-review-saved-assessments > div {
+  color: #cbd5e1;
+}
+
+.app-layout.dark .weekly-review-saved-assessments > div {
+  border-color: #334155;
+}
+
+.app-layout.dark .weekly-review-empty {
+  border-color: #475569;
+}
+
+.app-layout.dark .weekly-review-empty p,
+.app-layout.dark .weekly-review-history-heading span {
+  color: #94a3b8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .weekly-review-heading {
+    flex-direction: column;
+  }
+
+  .weekly-review-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .weekly-review-date-grid,
+  .weekly-review-card-content {
+    grid-template-columns: 1fr;
+  }
+
+  .weekly-review-goal-row {
+    grid-template-columns: 1fr;
+  }
+
+  .weekly-review-rating {
+    flex-wrap: wrap;
+  }
+
+  .weekly-review-form {
+    padding: 16px;
+  }
+
+  .weekly-review-card {
+    padding: 16px;
+  }
+
+  .weekly-review-card-header {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   MONTHLY REVIEW
+========================================= */
+
+.monthly-review-section {
+  margin-top: 42px;
+  padding-top: 32px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.monthly-review-heading,
+.monthly-review-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.monthly-review-eyebrow,
+.monthly-review-card-eyebrow {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.monthly-review-heading h2 {
+  margin: 9px 0;
+  font-size: 25px;
+}
+
+.monthly-review-heading p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.monthly-review-add-button,
+.monthly-review-save-button {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.monthly-review-add-button:hover,
+.monthly-review-save-button:hover {
+  background: #1d4ed8;
+}
+
+.monthly-review-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 25px 0;
+}
+
+.monthly-review-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: white;
+}
+
+.monthly-review-stat span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.monthly-review-stat strong {
+  color: #0f172a;
+  font-size: 23px;
+}
+
+.monthly-review-form {
+  margin: 25px 0;
+  padding: 24px;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  background: #f8fafc;
+  scroll-margin-top: 30px;
+}
+
+.monthly-review-form-heading {
+  margin-bottom: 22px;
+}
+
+.monthly-review-form-heading h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.monthly-review-form-heading p,
+.monthly-review-goal-assessments > p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.monthly-review-date-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.monthly-review-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 19px;
+}
+
+.monthly-review-field label,
+.monthly-review-goal-row label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.monthly-review-field input:not([type="range"]),
+.monthly-review-field textarea,
+.monthly-review-field select,
+.monthly-review-goal-row select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #0f172a;
+  font: inherit;
+  font-size: 13px;
+}
+
+.monthly-review-field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.monthly-review-field input:focus,
+.monthly-review-field textarea:focus,
+.monthly-review-field select:focus,
+.monthly-review-goal-row select:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+.monthly-review-goal-assessments {
+  margin: 25px 0;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: white;
+}
+
+.monthly-review-goal-assessments h3 {
+  margin-top: 0;
+}
+
+.monthly-review-goal-row {
+  display: grid;
+  grid-template-columns: 1fr minmax(160px, 220px);
+  align-items: center;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.monthly-review-goal-row:last-child {
+  border-bottom: none;
+}
+
+.monthly-review-rating {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.monthly-review-rating input {
+  flex: 1;
+  accent-color: #2563eb;
+}
+
+.monthly-review-rating strong {
+  color: #2563eb;
+  font-size: 18px;
+}
+
+.monthly-review-rating span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.monthly-review-form-actions,
+.monthly-review-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.monthly-review-cancel-button,
+.monthly-review-card-actions button {
+  padding: 10px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #334155;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.monthly-review-history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 30px 0 15px;
+}
+
+.monthly-review-history-heading h3 {
+  margin: 0;
+}
+
+.monthly-review-history-heading span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.monthly-review-empty {
+  padding: 35px 20px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.monthly-review-empty p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.monthly-review-empty .monthly-review-add-button {
+  margin-top: 10px;
+}
+
+.monthly-review-history {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.monthly-review-card {
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: white;
+}
+
+.monthly-review-card-header h3 {
+  margin: 8px 0;
+  font-size: 17px;
+}
+
+.monthly-review-card-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.monthly-review-card-rating strong {
+  color: #2563eb;
+  font-size: 20px;
+}
+
+.monthly-review-card-rating span {
+  color: #64748b;
+  font-size: 11px;
+}
+
+.monthly-review-card-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.monthly-review-card-content > div {
+  padding: 14px;
+  border-radius: 9px;
+  background: #f8fafc;
+}
+
+.monthly-review-card-content h4,
+.monthly-review-saved-assessments h4 {
+  margin: 0 0 8px;
+  color: #334155;
+  font-size: 13px;
+}
+
+.monthly-review-card-content p {
+  margin: 0;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.monthly-review-saved-assessments {
+  margin-top: 20px;
+}
+
+.monthly-review-saved-assessments > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 12px;
+}
+
+.monthly-review-saved-assessments strong {
+  color: #2563eb;
+  text-align: right;
+}
+
+.monthly-review-delete-button {
+  color: #dc2626 !important;
+  border-color: #fecaca !important;
+}
+
+/* DARK THEME */
+
+.app-layout.dark .monthly-review-section {
+  border-color: #334155;
+}
+
+.app-layout.dark .monthly-review-heading h2,
+.app-layout.dark .monthly-review-history-heading h3,
+.app-layout.dark .monthly-review-form-heading h3,
+.app-layout.dark .monthly-review-card h3 {
+  color: #f1f5f9;
+}
+
+.app-layout.dark .monthly-review-heading p,
+.app-layout.dark .monthly-review-form-heading p,
+.app-layout.dark .monthly-review-goal-assessments > p {
+  color: #94a3b8;
+}
+
+.app-layout.dark .monthly-review-stat,
+.app-layout.dark .monthly-review-card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.app-layout.dark .monthly-review-stat strong {
+  color: #f1f5f9;
+}
+
+.app-layout.dark .monthly-review-form {
+  background: #172033;
+  border-color: #334155;
+}
+
+.app-layout.dark .monthly-review-field label,
+.app-layout.dark .monthly-review-goal-row label {
+  color: #cbd5e1;
+}
+
+.app-layout.dark .monthly-review-field input:not([type="range"]),
+.app-layout.dark .monthly-review-field textarea,
+.app-layout.dark .monthly-review-field select,
+.app-layout.dark .monthly-review-goal-row select,
+.app-layout.dark .monthly-review-cancel-button,
+.app-layout.dark .monthly-review-card-actions button,
+.app-layout.dark .monthly-review-goal-assessments {
+  background: #0f172a;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+.app-layout.dark .monthly-review-goal-row {
+  border-color: #334155;
+}
+
+.app-layout.dark .monthly-review-card-content > div {
+  background: #0f172a;
+}
+
+.app-layout.dark .monthly-review-card-content h4,
+.app-layout.dark .monthly-review-saved-assessments h4 {
+  color: #e2e8f0;
+}
+
+.app-layout.dark .monthly-review-card-content p,
+.app-layout.dark .monthly-review-saved-assessments > div {
+  color: #cbd5e1;
+}
+
+.app-layout.dark .monthly-review-saved-assessments > div {
+  border-color: #334155;
+}
+
+.app-layout.dark .monthly-review-empty {
+  border-color: #475569;
+}
+
+.app-layout.dark .monthly-review-empty p,
+.app-layout.dark .monthly-review-history-heading span {
+  color: #94a3b8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .monthly-review-heading {
+    flex-direction: column;
+  }
+
+  .monthly-review-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .monthly-review-date-grid,
+  .monthly-review-card-content {
+    grid-template-columns: 1fr;
+  }
+
+  .monthly-review-goal-row {
+    grid-template-columns: 1fr;
+  }
+
+  .monthly-review-rating {
+    flex-wrap: wrap;
+  }
+
+  .monthly-review-form,
+  .monthly-review-card {
+    padding: 16px;
+  }
+
+  .monthly-review-card-header {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   QUARTERLY REVIEW
+========================================= */
+
+.quarterly-review-section {
+  margin-top: 42px;
+  padding-top: 32px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.quarterly-review-heading,
+.quarterly-review-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.quarterly-review-eyebrow,
+.quarterly-review-card-eyebrow {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.quarterly-review-heading h2 {
+  margin: 9px 0;
+  font-size: 25px;
+}
+
+.quarterly-review-heading p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.quarterly-review-add-button,
+.quarterly-review-save-button {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quarterly-review-add-button:hover,
+.quarterly-review-save-button:hover {
+  background: #1d4ed8;
+}
+
+.quarterly-review-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 25px 0;
+}
+
+.quarterly-review-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: white;
+}
+
+.quarterly-review-stat span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.quarterly-review-stat strong {
+  color: #0f172a;
+  font-size: 23px;
+}
+
+.quarterly-review-form {
+  margin: 25px 0;
+  padding: 24px;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  background: #f8fafc;
+  scroll-margin-top: 30px;
+}
+
+.quarterly-review-form-heading {
+  margin-bottom: 22px;
+}
+
+.quarterly-review-form-heading h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.quarterly-review-form-heading p,
+.quarterly-review-assessments > p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.quarterly-review-date-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.quarterly-review-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 19px;
+}
+
+.quarterly-review-field label,
+.quarterly-review-goal-assessment label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.quarterly-review-field input:not([type="range"]),
+.quarterly-review-field textarea,
+.quarterly-review-field select,
+.quarterly-review-goal-assessment select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #0f172a;
+  font: inherit;
+  font-size: 13px;
+}
+
+.quarterly-review-field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.quarterly-review-field input:focus,
+.quarterly-review-field textarea:focus,
+.quarterly-review-field select:focus,
+.quarterly-review-goal-assessment select:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+.quarterly-review-assessments {
+  margin: 25px 0;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: white;
+}
+
+.quarterly-review-assessments > h3 {
+  margin-top: 0;
+}
+
+.quarterly-review-goal-assessment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 210px);
+  gap: 12px 16px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.quarterly-review-goal-assessment:last-child {
+  border-bottom: none;
+}
+
+.quarterly-review-goal-assessment h4 {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.quarterly-review-rating {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.quarterly-review-rating input {
+  flex: 1;
+  accent-color: #2563eb;
+}
+
+.quarterly-review-rating strong {
+  color: #2563eb;
+  font-size: 18px;
+}
+
+.quarterly-review-rating span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.quarterly-review-form-actions,
+.quarterly-review-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.quarterly-review-cancel-button,
+.quarterly-review-card-actions button {
+  padding: 10px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #334155;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quarterly-review-history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 30px 0 15px;
+}
+
+.quarterly-review-history-heading h3 {
+  margin: 0;
+}
+
+.quarterly-review-history-heading span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.quarterly-review-empty {
+  padding: 35px 20px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.quarterly-review-empty p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.quarterly-review-empty .quarterly-review-add-button {
+  margin-top: 10px;
+}
+
+.quarterly-review-history {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.quarterly-review-card {
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: white;
+}
+
+.quarterly-review-card-header h3 {
+  margin: 8px 0;
+  font-size: 17px;
+}
+
+.quarterly-review-card-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.quarterly-review-card-rating strong {
+  color: #2563eb;
+  font-size: 20px;
+}
+
+.quarterly-review-card-rating span {
+  color: #64748b;
+  font-size: 11px;
+}
+
+.quarterly-review-card-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.quarterly-review-card-content > div {
+  padding: 14px;
+  border-radius: 9px;
+  background: #f8fafc;
+}
+
+.quarterly-review-card-content h4,
+.quarterly-review-saved-assessments h4 {
+  margin: 0 0 8px;
+  color: #334155;
+  font-size: 13px;
+}
+
+.quarterly-review-card-content p {
+  margin: 0;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.quarterly-review-saved-assessments {
+  margin-top: 20px;
+}
+
+.quarterly-review-saved-assessments > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 12px;
+}
+
+.quarterly-review-saved-assessments strong {
+  color: #2563eb;
+  text-align: right;
+}
+
+.quarterly-review-delete-button {
+  color: #dc2626 !important;
+  border-color: #fecaca !important;
+}
+
+/* DARK THEME */
+
+.app-layout.dark .quarterly-review-section {
+  border-color: #334155;
+}
+
+.app-layout.dark .quarterly-review-heading h2,
+.app-layout.dark .quarterly-review-history-heading h3,
+.app-layout.dark .quarterly-review-form-heading h3,
+.app-layout.dark .quarterly-review-card h3 {
+  color: #f1f5f9;
+}
+
+.app-layout.dark .quarterly-review-heading p,
+.app-layout.dark .quarterly-review-form-heading p,
+.app-layout.dark .quarterly-review-assessments > p {
+  color: #94a3b8;
+}
+
+.app-layout.dark .quarterly-review-stat,
+.app-layout.dark .quarterly-review-card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.app-layout.dark .quarterly-review-stat strong {
+  color: #f1f5f9;
+}
+
+.app-layout.dark .quarterly-review-form {
+  background: #172033;
+  border-color: #334155;
+}
+
+.app-layout.dark .quarterly-review-field label,
+.app-layout.dark .quarterly-review-goal-assessment label {
+  color: #cbd5e1;
+}
+
+.app-layout.dark .quarterly-review-field input:not([type="range"]),
+.app-layout.dark .quarterly-review-field textarea,
+.app-layout.dark .quarterly-review-field select,
+.app-layout.dark .quarterly-review-goal-assessment select,
+.app-layout.dark .quarterly-review-cancel-button,
+.app-layout.dark .quarterly-review-card-actions button,
+.app-layout.dark .quarterly-review-assessments {
+  background: #0f172a;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+.app-layout.dark .quarterly-review-goal-assessment {
+  border-color: #334155;
+}
+
+.app-layout.dark .quarterly-review-goal-assessment h4 {
+  color: #f1f5f9;
+}
+
+.app-layout.dark .quarterly-review-card-content > div {
+  background: #0f172a;
+}
+
+.app-layout.dark .quarterly-review-card-content h4,
+.app-layout.dark .quarterly-review-saved-assessments h4 {
+  color: #e2e8f0;
+}
+
+.app-layout.dark .quarterly-review-card-content p,
+.app-layout.dark .quarterly-review-saved-assessments > div {
+  color: #cbd5e1;
+}
+
+.app-layout.dark .quarterly-review-saved-assessments > div {
+  border-color: #334155;
+}
+
+.app-layout.dark .quarterly-review-empty {
+  border-color: #475569;
+}
+
+.app-layout.dark .quarterly-review-empty p,
+.app-layout.dark .quarterly-review-history-heading span {
+  color: #94a3b8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .quarterly-review-heading {
+    flex-direction: column;
+  }
+
+  .quarterly-review-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .quarterly-review-date-grid,
+  .quarterly-review-card-content {
+    grid-template-columns: 1fr;
+  }
+
+  .quarterly-review-goal-assessment {
+    grid-template-columns: 1fr;
+  }
+
+  .quarterly-review-goal-assessment h4 {
+    grid-column: auto;
+  }
+
+  .quarterly-review-rating {
+    flex-wrap: wrap;
+  }
+
+  .quarterly-review-form,
+  .quarterly-review-card {
+    padding: 16px;
+  }
+
+  .quarterly-review-card-header {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   END-OF-YEAR REVIEW
+========================================= */
+
+.end-year-review {
+  margin-top: 32px;
+  padding: 28px;
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 18px;
+  color: var(--text-primary, #172033);
+}
+
+.end-year-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.end-year-eyebrow {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.end-year-header h2 {
+  margin: 8px 0;
+  font-size: 25px;
+}
+
+.end-year-header p,
+.end-year-intro p,
+.end-year-form-section > p {
+  color: var(--text-secondary, #64748b);
+  line-height: 1.6;
+}
+
+.end-year-badge {
+  display: grid;
+  place-items: center;
+  min-width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 800;
+}
+
+.end-year-message {
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 13px;
+}
+
+.end-year-intro,
+.end-year-form-section,
+.end-year-saved-content {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.end-year-form-section h3,
+.end-year-intro h3 {
+  margin: 0 0 16px;
+  font-size: 17px;
+}
+
+.end-year-form-section label {
+  display: block;
+  margin: 18px 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.end-year-form-section textarea,
+.end-year-goal select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 9px;
+  background: var(--input-bg, #ffffff);
+  color: var(--text-primary, #172033);
+  font: inherit;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.end-year-form-section textarea {
+  min-height: 105px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.end-year-form-section textarea:focus,
+.end-year-goal select:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+.end-year-goal {
+  margin-top: 15px;
+  padding: 15px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 10px;
+}
+
+.end-year-goal label {
+  margin-top: 0;
+}
+
+.end-year-rating {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.end-year-rating input {
+  flex: 1;
+  accent-color: #2563eb;
+}
+
+.end-year-rating strong,
+.end-year-saved-rating strong {
+  color: #2563eb;
+  font-size: 20px;
+}
+
+.end-year-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.end-year-actions button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.end-year-save-button,
+.end-year-edit-button {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.end-year-delete-button {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.end-year-cancel-button {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.end-year-saved-rating {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 20px 0;
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--section-bg, #f8fafc);
+}
+
+.end-year-saved-rating span {
+  color: var(--text-secondary, #64748b);
+  font-size: 12px;
+}
+
+.end-year-saved-content h4 {
+  margin-bottom: 6px;
+}
+
+.end-year-saved-content p {
+  color: var(--text-secondary, #64748b);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* DARK THEME */
+
+.app-layout.dark .end-year-review {
+  background: #17263d;
+  border-color: #2b405d;
+  color: #f1f5f9;
+}
+
+.app-layout.dark .end-year-header p,
+.app-layout.dark .end-year-intro p,
+.app-layout.dark .end-year-form-section > p,
+.app-layout.dark .end-year-saved-content p {
+  color: #b8c7dc;
+}
+
+.app-layout.dark .end-year-form-section,
+.app-layout.dark .end-year-intro,
+.app-layout.dark .end-year-saved-content {
+  border-color: #2b405d;
+}
+
+.app-layout.dark .end-year-form-section textarea,
+.app-layout.dark .end-year-goal select {
+  background: #0f1d32;
+  border-color: #344b68;
+  color: #f1f5f9;
+}
+
+.app-layout.dark .end-year-message {
+  background: #1e3a5f;
+  color: #bfdbfe;
+}
+
+.app-layout.dark .end-year-badge {
+  background: #1e3a5f;
+  color: #bfdbfe;
+}
+
+.app-layout.dark .end-year-goal {
+  border-color: #344b68;
+}
+
+.app-layout.dark .end-year-saved-rating {
+  background: #0f1d32;
+}
+
+.app-layout.dark .end-year-saved-rating span {
+  color: #b8c7dc;
+}
+
+@media (max-width: 600px) {
+  .end-year-review {
+    padding: 18px;
+  }
+
+  .end-year-header h2 {
+    font-size: 20px;
+  }
+
+  .end-year-badge {
+    min-width: 48px;
+    height: 48px;
+  }
+
+  .end-year-actions {
+    flex-direction: column;
+  }
+
+  .end-year-actions button {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   2027 REVIEW DASHBOARD
+========================================= */
+
+.review-dashboard {
+  margin-top: 32px;
+  padding: 26px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 18px;
+  background: var(--card-bg, #ffffff);
+  color: var(--text-primary, #172033);
+}
+
+.review-dashboard-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.review-dashboard-eyebrow {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.review-dashboard-header h2 {
+  margin: 8px 0;
+  font-size: 24px;
+}
+
+.review-dashboard-header p {
+  color: var(--text-secondary, #64748b);
+  line-height: 1.6;
+}
+
+.review-dashboard-year {
+  display: grid;
+  place-items: center;
+  min-width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 800;
+}
+
+.review-dashboard-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.review-dashboard-stat {
+  padding: 17px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 12px;
+  background: var(--section-bg, #f8fafc);
+}
+
+.review-dashboard-stat span,
+.review-dashboard-card-details span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-secondary, #64748b);
+  font-size: 12px;
+}
+
+.review-dashboard-stat strong {
+  font-size: 25px;
+}
+
+.review-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.review-dashboard-card {
+  padding: 20px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 13px;
+}
+
+.review-dashboard-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.review-dashboard-card > p {
+  min-height: 40px;
+  margin: 0 0 18px;
+  color: var(--text-secondary, #64748b);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.review-dashboard-card-details {
+  display: grid;
+  gap: 14px;
+}
+
+.review-dashboard-card-details > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color, #e5e7eb);
+}
+
+.review-dashboard-card-details span {
+  margin: 0;
+}
+
+.review-dashboard-card-details strong {
+  font-size: 13px;
+  text-align: right;
+}
+
+.annual-review-card {
+  border-color: #93c5fd;
+}
+
+.review-dashboard-note {
+  margin-top: 22px;
+  padding: 17px;
+  border-radius: 11px;
+  background: var(--section-bg, #f8fafc);
+}
+
+.review-dashboard-note p {
+  margin-bottom: 0;
+  color: var(--text-secondary, #64748b);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* DARK THEME */
+
+.app-layout.dark .review-dashboard {
+  background: #17263d;
+  border-color: #2b405d;
+  color: #f1f5f9;
+}
+
+.app-layout.dark .review-dashboard-header p,
+.app-layout.dark .review-dashboard-card > p,
+.app-layout.dark .review-dashboard-stat span,
+.app-layout.dark .review-dashboard-card-details span,
+.app-layout.dark .review-dashboard-note p {
+  color: #b8c7dc;
+}
+
+.app-layout.dark .review-dashboard-stat,
+.app-layout.dark .review-dashboard-note {
+  background: #0f1d32;
+  border-color: #344b68;
+}
+
+.app-layout.dark .review-dashboard-card {
+  border-color: #344b68;
+}
+
+.app-layout.dark .review-dashboard-card-details > div {
+  border-color: #344b68;
+}
+
+.app-layout.dark .review-dashboard-year {
+  background: #1e3a5f;
+  color: #bfdbfe;
+}
+
+.app-layout.dark .annual-review-card {
+  border-color: #3b82f6;
+}
+
+@media (max-width: 700px) {
+  .review-dashboard {
+    padding: 18px;
+  }
+
+  .review-dashboard-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .review-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 400px) {
+  .review-dashboard-header h2 {
+    font-size: 20px;
+  }
+
+  .review-dashboard-year {
+    min-width: 48px;
+    height: 48px;
+  }
+}

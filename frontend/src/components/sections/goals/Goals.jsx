@@ -1,7 +1,11 @@
-
+import FollowUpRegister from "./FollowUpRegister";
+import WeeklyReview from "./WeeklyReview";
+import MonthlyReview from "./MonthlyReview";
+import QuarterlyReview from "./QuarterlyReview";
+import ReviewDashboard from "./ReviewDashboard";
 import { useEffect, useState } from "react";
 import "./Goals.css";
-
+import EndOfYearReview from "./EndOfYearReview";
 const initialGoals = [
   {
     id: 1,
@@ -282,10 +286,15 @@ function Goals() {
           </p>
         </div>
 
-        <div className="goals-year-badge">
+        {/* <div className="goals-year-badge">
           <span>MY YEAR</span>
           <strong>2027</strong>
-        </div>
+        </div> */}
+        {/* YEAR BADGE */}
+            <div className="welcome-year">
+              {/* <span>YEAR</span> */}
+              <strong>2027</strong>
+            </div>
       </div>
 
       {/* ANNUAL THEME */}
@@ -524,10 +533,20 @@ function Goals() {
 
         </div>
       </section>
-
+      <ReviewDashboard />
+          {/* FOLLOW-UP REGISTER */}
+      <FollowUpRegister goals={goals} />
+{/* WEEKLY REVIEW */}
+<WeeklyReview goals={goals} />
+{/* MONTHLY REVIEW */}
+<MonthlyReview goals={goals} />
+{/* QUARTERLY REVIEW */}
+<QuarterlyReview goals={goals} />
+{/* END OF YEAR */}
+<EndOfYearReview goals={goals} />
       <div className="goals-footer">
         <p>
-          Your vision. Your objectives. Your responsibility.
+          My vision.My objectives. My responsibility.
         </p>
 
         <span>H2M LIFEOS · 2027</span>
@@ -536,5 +555,4 @@ function Goals() {
     </div>
   );
 }
-
 export default Goals;
