@@ -1,0 +1,878 @@
+
+/* =========================================
+   BIBLE REFLECTION JOURNAL
+========================================= */
+
+.bible-history-section {
+  width: 100%;
+  margin-top: 32px;
+  padding: 24px;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: var(--card-bg);
+  color: var(--text-primary);
+}
+
+.bible-history-header {
+  margin-bottom: 24px;
+}
+
+.bible-history-header h2 {
+  margin: 7px 0;
+  color: var(--text-primary);
+  font-size: 1.4rem;
+}
+
+.bible-eyebrow {
+  color: #2563EB;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.bible-history-header p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.reflection-statistics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.reflection-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.04);
+}
+
+.reflection-stat-card strong {
+  color: var(--text-primary);
+  font-size: 1.6rem;
+}
+
+.reflection-stat-card span {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+/* =========================================
+   SESSION LIST
+========================================= */
+
+.reflection-session-section {
+  margin-top: 24px;
+}
+
+.history-list-heading {
+  margin-bottom: 16px;
+}
+
+.history-list-heading h3 {
+  margin: 0 0 7px;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+}
+
+.history-list-heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.reflection-session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* =========================================
+   SESSION CARD
+========================================= */
+
+.reflection-session-card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 13px;
+  background: var(--card-bg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reflection-session-card:hover,
+.reflection-session-card.expanded,
+.reflection-session-card.reflecting {
+  border-color: #2563EB;
+}
+
+.reflection-session-card.reflecting {
+  box-shadow: 0 5px 20px rgba(37, 99, 235, 0.07);
+}
+
+/* Session heading */
+
+.session-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+}
+
+.session-expand-button {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 14px;
+  padding: 0;
+  border: none;
+  text-align: left;
+  color: var(--text-primary);
+  background: transparent;
+  cursor: pointer;
+}
+
+.session-book-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  color: #2563EB;
+  background: rgba(37, 99, 235, 0.12);
+}
+
+.session-book-initial {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.session-main-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.session-main-info strong {
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 750;
+}
+
+.session-main-info > span {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.session-expand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  font-size: 1.3rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.session-expand-button:hover .session-expand-icon {
+  color: #2563EB;
+  border-color: #2563EB;
+}
+
+/* =========================================
+   SESSION ACTIONS
+========================================= */
+
+.reflection-session-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.reflection-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.reflection-status.completed {
+  color: #15803D;
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.reflection-status.draft {
+  color: #B45309;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.reflection-status.not-started {
+  color: var(--text-secondary);
+  background: rgba(148, 163, 184, 0.15);
+}
+
+/* Buttons */
+
+.reflection-session-actions button,
+.reflection-form-actions button,
+.session-expanded-footer button {
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.session-reflect-button {
+  padding: 10px 15px;
+  color: white;
+  background: #2563EB;
+}
+
+.session-reflect-button:hover {
+  background: #1D4ED8;
+}
+
+.reflection-delete-button {
+  padding: 10px 13px;
+  color: #DC2626;
+  background: rgba(220, 38, 38, 0.08);
+}
+
+.reflection-delete-button:hover {
+  background: rgba(220, 38, 38, 0.16);
+}
+
+/* =========================================
+   EXPANDED SESSION DETAILS
+========================================= */
+
+.session-expanded-content {
+  padding: 20px;
+  border-top: 1px solid var(--border-color);
+  background: rgba(148, 163, 184, 0.035);
+  animation: sessionExpand 0.2s ease;
+}
+
+@keyframes sessionExpand {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.session-details-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+}
+
+.session-details-heading span:first-child {
+  color: #2563EB;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+
+.session-expanded-content h4 {
+  margin: 0 0 16px;
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.captured-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.captured-chapter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  background: var(--card-bg);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.captured-chapter span {
+  color: #16A34A;
+  font-weight: 800;
+}
+
+.session-expanded-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-color);
+}
+
+.session-expanded-footer > span {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.session-expanded-footer button {
+  padding: 9px 14px;
+  color: #2563EB;
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.session-expanded-footer button:hover {
+  background: rgba(37, 99, 235, 0.18);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.history-empty-state {
+  padding: 32px 20px;
+  border: 1px dashed var(--border-color);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.history-empty-state h3 {
+  margin: 0 0 8px;
+  color: var(--text-primary);
+}
+
+.history-empty-state p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* =========================================
+   REFLECTION WORKSPACE
+   Appears inside selected session card
+========================================= */
+
+.reflection-workspace {
+  width: 100%;
+  margin: 0;
+  padding: 28px;
+  box-sizing: border-box;
+  border-top: 1px solid var(--border-color);
+  background: rgba(37, 99, 235, 0.025);
+  animation: reflectionOpen 0.25s ease;
+}
+
+@keyframes reflectionOpen {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Workspace header */
+
+.reflection-workspace-header {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 52px 22px 0;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.reflection-workspace-label {
+  color: #2563EB;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 1.2px;
+}
+
+.reflection-workspace-header h3 {
+  margin: 8px 0;
+  color: var(--text-primary);
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
+.reflection-workspace-header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.reflection-close-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  background: var(--card-bg);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.reflection-close-button:hover {
+  color: #DC2626;
+  border-color: #DC2626;
+  background: rgba(220, 38, 38, 0.08);
+  transform: rotate(90deg);
+}
+
+/* =========================================
+   REFLECTION PROGRESS
+========================================= */
+
+.reflection-progress-panel {
+  padding: 22px;
+  margin-bottom: 26px;
+  border: 1px solid var(--border-color);
+  border-radius: 13px;
+  background: rgba(37, 99, 235, 0.045);
+}
+
+.reflection-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 16px;
+}
+
+.reflection-progress-header span {
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+
+.reflection-progress-header h3 {
+  margin: 7px 0 0;
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.reflection-progress-header > strong {
+  color: #2563EB;
+  font-size: 1.6rem;
+}
+
+.reflection-progress-track {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(148, 163, 184, 0.2);
+}
+
+.reflection-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #2563EB;
+  transition: width 0.3s ease;
+}
+
+/* Unanswered questions */
+
+.reflection-unanswered {
+  padding-top: 16px;
+  margin-top: 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.reflection-unanswered h4 {
+  margin: 0 0 12px;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+}
+
+.reflection-unanswered ul {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.reflection-unanswered li {
+  padding-left: 4px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+/* All answered */
+
+.reflection-all-answered {
+  padding: 13px;
+  margin-top: 16px;
+  border-radius: 9px;
+  color: #15803D;
+  background: rgba(34, 197, 94, 0.1);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* =========================================
+   REFLECTION FORM SECTIONS
+========================================= */
+
+.reflection-form-section {
+  width: 100%;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--card-bg);
+}
+
+.reflection-section-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.reflection-section-heading > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  color: white;
+  background: #2563EB;
+  font-size: 0.8rem;
+  font-weight: 750;
+}
+
+.reflection-section-heading h3 {
+  margin: 0 0 7px;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.reflection-section-heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+/* =========================================
+   REFLECTION QUESTIONS
+========================================= */
+
+.reflection-question {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.reflection-question:last-child {
+  margin-bottom: 0;
+}
+
+.reflection-question label,
+.space-content label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+.reflection-question p,
+.space-content p {
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+/* Textareas */
+
+.reflection-workspace textarea {
+  display: block;
+  width: 100%;
+  min-height: 110px;
+  padding: 14px 15px;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  outline: none;
+  resize: vertical;
+  color: var(--text-primary);
+  background: var(--card-bg);
+  font-family: inherit;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reflection-workspace textarea:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.reflection-workspace textarea::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+/* =========================================
+   SPACE METHOD
+========================================= */
+
+.space-question {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  width: 100%;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--card-bg);
+}
+
+.space-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: white;
+  background: #2563EB;
+  font-size: 1.05rem;
+  font-weight: 800;
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.18);
+}
+
+.space-content {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.space-content textarea {
+  width: 100%;
+}
+
+/* =========================================
+   FORM ACTIONS
+========================================= */
+
+.reflection-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 22px;
+  margin-top: 26px;
+  border-top: 1px solid var(--border-color);
+}
+
+.reflection-form-actions p {
+  flex: 1;
+  min-width: 180px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.reflection-form-actions button {
+  min-width: 170px;
+  min-height: 46px;
+  padding: 12px 20px;
+  color: white;
+  background: #2563EB;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.reflection-form-actions button:hover {
+  background: #1D4ED8;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  .bible-history-section {
+    padding: 16px;
+  }
+
+  .reflection-statistics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .session-card-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .session-expand-button {
+    width: 100%;
+  }
+
+  .reflection-session-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .reflection-workspace {
+    padding: 18px;
+  }
+
+  .reflection-form-section {
+    padding: 18px;
+  }
+
+  .space-question {
+    gap: 12px;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .reflection-statistics {
+    grid-template-columns: 1fr;
+  }
+
+  .reflection-workspace {
+    padding: 14px;
+  }
+
+  .reflection-workspace-header {
+    padding-right: 42px;
+  }
+
+  .reflection-workspace-header h3 {
+    font-size: 1.1rem;
+  }
+
+  .reflection-close-button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .reflection-form-section {
+    padding: 14px;
+  }
+
+  .space-question {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .space-letter {
+    width: 36px;
+    height: 36px;
+  }
+
+  .reflection-progress-panel {
+    padding: 16px;
+  }
+
+  .reflection-progress-header h3 {
+    font-size: 0.9rem;
+  }
+
+  .reflection-progress-header > strong {
+    font-size: 1.3rem;
+  }
+
+  .reflection-form-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .reflection-form-actions button {
+    width: 100%;
+  }
+
+  .session-expanded-content {
+    padding: 14px;
+  }
+
+  .session-expanded-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .reflection-session-actions button {
+    flex: 1;
+  }
+}

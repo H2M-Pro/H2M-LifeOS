@@ -201,19 +201,17 @@
 ========================================= */
 
 .bible-workspace {
-  display: grid;
-  grid-template-columns: 290px minmax(0, 1fr);
-  gap: 20px;
-  align-items: start;
+  width: 100%;
+  display: block;
 }
 
-.bible-books-panel,
-.bible-chapter-panel {
+.bible-books-panel {
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
   background: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: 12px;
-  padding: 20px;
-  min-width: 0;
 }
 
 /* =========================================
@@ -239,6 +237,10 @@
   color: var(--text-secondary);
 }
 
+/* =========================================
+   TESTAMENT TABS
+========================================= */
+
 .bible-testament-tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -256,7 +258,7 @@
   cursor: pointer;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   transition: 0.2s;
 }
@@ -265,6 +267,10 @@
   background: #2563eb;
   color: white;
 }
+
+/* =========================================
+   SEARCH
+========================================= */
 
 .bible-search {
   width: 100%;
@@ -282,34 +288,44 @@
   border-color: #2563eb;
 }
 
+/* =========================================
+   BOOK LIST
+========================================= */
+
 .bible-book-list {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  max-height: 510px;
-  overflow-y: auto;
-  padding-right: 4px;
+  gap: 9px;
+  width: 100%;
+}
+
+.bible-book-wrapper {
+  width: 100%;
+  min-width: 0;
 }
 
 .bible-book-item {
   width: 100%;
+  display: block;
   text-align: left;
-  padding: 11px;
+  padding: 13px;
   background: transparent;
-  border: 1px solid transparent;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   color: var(--text-primary);
   cursor: pointer;
-  transition: 0.2s;
+  transition: background 0.2s, border-color 0.2s;
 }
 
 .bible-book-item:hover {
-  background: rgba(37, 99, 235, 0.07);
+  background: rgba(37, 99, 235, 0.06);
+  border-color: rgba(37, 99, 235, 0.4);
 }
 
 .bible-book-item.selected {
-  background: rgba(37, 99, 235, 0.10);
+  background: rgba(37, 99, 235, 0.08);
   border-color: #2563eb;
+  border-radius: 8px 8px 0 0;
 }
 
 .bible-book-item-top {
@@ -321,12 +337,29 @@
 }
 
 .bible-book-item-top strong {
-  font-size: 12px;
+  font-size: 13px;
 }
 
-.bible-book-item-top span {
+.bible-book-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.bible-book-right > span:first-child {
   color: #2563eb;
   font-size: 11px;
+  font-weight: 700;
+}
+
+.bible-book-arrow {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  color: #2563eb;
+  font-size: 17px;
   font-weight: 700;
 }
 
@@ -343,6 +376,7 @@
   height: 100%;
   background: #2563eb;
   border-radius: 10px;
+  transition: width 0.3s ease;
 }
 
 .bible-book-item small {
@@ -358,12 +392,36 @@
 }
 
 /* =========================================
-   CHAPTER PANEL
+   INLINE CHAPTER TRACKER
 ========================================= */
 
-.bible-chapter-panel {
-  min-height: 500px;
+.bible-inline-chapter-panel {
+  width: 100%;
+  padding: 20px;
+  margin-bottom: 8px;
+  background: var(--card-bg);
+  border: 1px solid #2563eb;
+  border-top: none;
+  border-left: 3px solid #2563eb;
+  border-radius: 0 0 9px 9px;
+  animation: chapterExpand 0.2s ease;
 }
+
+@keyframes chapterExpand {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   CHAPTER HEADING
+========================================= */
 
 .bible-chapter-heading {
   display: flex;
@@ -381,7 +439,7 @@
 }
 
 .bible-chapter-heading h3 {
-  font-size: 25px;
+  font-size: 23px;
   margin: 7px 0;
 }
 
@@ -396,10 +454,11 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 4px;
+  flex-shrink: 0;
 }
 
 .selected-book-progress strong {
-  font-size: 25px;
+  font-size: 23px;
   color: #2563eb;
 }
 
@@ -408,16 +467,24 @@
   font-size: 11px;
 }
 
-.bible-chapter-panel > .bible-progress-track {
+/* =========================================
+   CHAPTER PROGRESS
+========================================= */
+
+.bible-inline-chapter-panel > .bible-progress-track {
   background: var(--border-color);
 }
 
-.bible-chapter-panel > .bible-progress-track .bible-progress-fill {
+.bible-inline-chapter-panel .bible-progress-fill {
   background: #2563eb;
 }
 
+/* =========================================
+   CHAPTER INSTRUCTIONS
+========================================= */
+
 .bible-chapter-instructions {
-  margin: 27px 0 20px;
+  margin: 24px 0 18px;
 }
 
 .bible-chapter-instructions h4 {
@@ -438,12 +505,12 @@
 
 .bible-chapter-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
-  gap: 11px;
+  grid-template-columns: repeat(auto-fill, minmax(45px, 1fr));
+  gap: 10px;
 }
 
 .bible-chapter-button {
-  height: 46px;
+  height: 43px;
   border: 1px solid var(--border-color);
   border-radius: 8px;
   background: var(--card-bg);
@@ -479,8 +546,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
-  margin-top: 25px;
-  padding-top: 17px;
+  margin-top: 23px;
+  padding-top: 16px;
   border-top: 1px solid var(--border-color);
 }
 
@@ -511,16 +578,6 @@
    RESPONSIVE DESIGN
 ========================================= */
 
-@media (max-width: 900px) {
-  .bible-workspace {
-    grid-template-columns: 1fr;
-  }
-
-  .bible-book-list {
-    max-height: 300px;
-  }
-}
-
 @media (max-width: 600px) {
   .bible-header h2 {
     font-size: 22px;
@@ -546,8 +603,11 @@
     font-size: 10px;
   }
 
-  .bible-chapter-panel,
   .bible-books-panel {
+    padding: 14px;
+  }
+
+  .bible-inline-chapter-panel {
     padding: 15px;
   }
 
@@ -558,5 +618,679 @@
 
   .bible-chapter-button {
     height: 42px;
+  }
+
+  .bible-chapter-heading h3 {
+    font-size: 20px;
+  }
+}
+
+
+
+/* =========================================
+   NKJV BIBLE READER
+========================================= */
+
+.bible-chapter-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.bible-chapter-item.active {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+  border-radius: 9px;
+}
+
+.bible-read-chapter-button {
+  padding: 4px 7px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  background: var(--card-bg);
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bible-read-chapter-button:hover {
+  color: #2563EB;
+  border-color: #2563EB;
+  background: rgba(37, 99, 235, 0.07);
+}
+
+/* Reader panel */
+
+.bible-reader-panel {
+  width: 100%;
+  margin-top: 24px;
+  padding: 22px;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--card-bg);
+}
+
+.bible-reader-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.bible-reader-header span {
+  color: #2563EB;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 1.2px;
+}
+
+.bible-reader-header h3 {
+  margin: 7px 0;
+  color: var(--text-primary);
+  font-size: 1.35rem;
+}
+
+.bible-reader-header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.bible-reader-header > button {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  background: transparent;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.bible-reader-header > button:hover {
+  color: #DC2626;
+  border-color: #DC2626;
+}
+
+/* Loading */
+
+.bible-reader-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 45px 15px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.bible-loading-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid rgba(37, 99, 235, 0.15);
+  border-top-color: #2563EB;
+  border-radius: 50%;
+  animation: bibleSpin 0.8s linear infinite;
+}
+
+@keyframes bibleSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error */
+
+.bible-reader-error {
+  padding: 20px;
+  margin-top: 18px;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  border-radius: 10px;
+  color: #DC2626;
+  background: rgba(220, 38, 38, 0.05);
+}
+
+.bible-reader-error button {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  background: #2563EB;
+  cursor: pointer;
+}
+
+/* Chapter content */
+
+.bible-reader-content {
+  padding: 22px 0;
+}
+
+.bible-reader-content h4 {
+  margin: 0 0 22px;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+}
+
+.bible-chapter-text {
+  color: var(--text-primary);
+  font-size: 1rem;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+.bible-chapter-text p {
+  margin: 0 0 16px;
+}
+
+.bible-chapter-text .v,
+.bible-chapter-text .verse-number {
+  display: inline;
+  margin-right: 5px;
+  color: #2563EB;
+  font-size: 0.72rem;
+  font-weight: 800;
+  vertical-align: super;
+}
+
+.bible-chapter-text h1,
+.bible-chapter-text h2,
+.bible-chapter-text h3 {
+  margin: 24px 0 12px;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+}
+
+.bible-chapter-text .heading {
+  display: block;
+  margin: 22px 0 12px;
+  font-weight: 750;
+}
+
+.bible-chapter-text .chapter-number {
+  color: #2563EB;
+  font-weight: 800;
+}
+
+/* Reader actions */
+
+.bible-reader-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-color);
+}
+
+.bible-reader-actions button {
+  padding: 11px 17px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  background: #2563EB;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bible-reader-actions button:hover {
+  background: #1D4ED8;
+}
+
+.bible-reader-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bible-copyright {
+  padding-top: 14px;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .bible-reader-panel {
+    padding: 15px;
+  }
+
+  .bible-reader-content {
+    padding: 17px 0;
+  }
+
+  .bible-chapter-text {
+    font-size: 0.92rem;
+    line-height: 1.9;
+  }
+
+  .bible-reader-actions {
+    justify-content: stretch;
+  }
+
+  .bible-reader-actions button {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   NKJV INLINE BIBLE READER
+========================================= */
+
+/* Chapter grid */
+.bible-chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(45px, 1fr)
+  );
+  gap: 12px;
+  align-items: start;
+}
+
+.bible-chapter-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Active chapter expands across the grid */
+.bible-chapter-item.active {
+  grid-column: 1 / -1;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #2563eb;
+  border-radius: 10px;
+  background: rgba(37, 99, 235, 0.04);
+  box-sizing: border-box;
+  animation: chapterExpand 0.2s ease;
+}
+
+@keyframes chapterExpand {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Chapter number */
+.bible-chapter-button {
+  width: 100%;
+  height: 43px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.bible-chapter-button:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.bible-chapter-button.completed {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: white;
+}
+
+.bible-chapter-button.completed:hover {
+  background: #1d4ed8;
+  color: white;
+}
+
+.bible-chapter-button.session-selected {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 2px;
+}
+
+.bible-chapter-item.active > .bible-chapter-button {
+  width: 45px;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   READER PANEL
+========================================= */
+
+.bible-chapter-item .bible-reader-panel {
+  width: 100%;
+  margin-top: 4px;
+  padding: 22px;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--card-bg);
+}
+
+.bible-reader-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.bible-reader-header span {
+  color: #2563eb;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 1.2px;
+}
+
+.bible-reader-header h3 {
+  margin: 7px 0;
+  color: var(--text-primary);
+  font-size: 1.35rem;
+}
+
+.bible-reader-header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.bible-reader-header > button {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  background: transparent;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.bible-reader-header > button:hover {
+  color: #dc2626;
+  border-color: #dc2626;
+}
+
+/* =========================================
+   LOADING
+========================================= */
+
+.bible-reader-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 45px 15px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.bible-loading-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid rgba(37, 99, 235, 0.15);
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: bibleSpin 0.8s linear infinite;
+}
+
+@keyframes bibleSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   ERROR
+========================================= */
+
+.bible-reader-error {
+  padding: 20px;
+  margin-top: 18px;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  border-radius: 10px;
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.05);
+}
+
+.bible-reader-error button {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  background: #2563eb;
+  cursor: pointer;
+}
+
+/* =========================================
+   BIBLE CHAPTER CONTENT
+========================================= */
+
+.bible-reader-content {
+  padding: 22px 0;
+}
+
+.bible-reader-content h4 {
+  margin: 0 0 22px;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+}
+
+.bible-chapter-text {
+  color: var(--text-primary);
+  font-size: 1rem;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+.bible-chapter-text p {
+  margin: 0 0 16px;
+}
+
+.bible-chapter-text .v,
+.bible-chapter-text .verse-number {
+  display: inline;
+  margin-right: 5px;
+  color: #2563eb;
+  font-size: 0.72rem;
+  font-weight: 800;
+  vertical-align: super;
+}
+
+.bible-chapter-text h1,
+.bible-chapter-text h2,
+.bible-chapter-text h3 {
+  margin: 24px 0 12px;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+}
+
+.bible-chapter-text .heading {
+  display: block;
+  margin: 22px 0 12px;
+  font-weight: 750;
+}
+
+.bible-chapter-text .chapter-number {
+  color: #2563eb;
+  font-weight: 800;
+}
+
+/* =========================================
+   READER ACTIONS
+========================================= */
+
+.bible-reader-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-color);
+}
+
+.bible-reader-actions button {
+  padding: 11px 17px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  background: #2563eb;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bible-reader-actions button:hover {
+  background: #1d4ed8;
+}
+
+.bible-reader-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bible-copyright {
+  padding-top: 14px;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+  .bible-chapter-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .bible-chapter-item.active {
+    grid-column: 1 / -1;
+    padding: 10px;
+  }
+
+  .bible-reader-panel {
+    padding: 15px;
+  }
+
+  .bible-reader-content {
+    padding: 17px 0;
+  }
+
+  .bible-chapter-text {
+    font-size: 0.92rem;
+    line-height: 1.9;
+  }
+
+  .bible-reader-actions {
+    justify-content: stretch;
+  }
+
+  .bible-reader-actions button {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   SESSION SELECTION
+========================================= */
+
+.bible-chapter-button.session-selected {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+.legend-selected {
+  background: #60a5fa;
+}
+
+/* =========================================
+   SESSION SUMMARY
+========================================= */
+
+.bible-session-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-color);
+}
+
+.bible-session-summary > p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.bible-session-summary > button {
+  align-self: flex-start;
+  padding: 11px 17px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  background: #2563eb;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bible-session-summary > button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bible-session-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bible-session-chapters button {
+  padding: 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+  background: var(--card-bg);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/* =========================================
+   RESPONSIVE READER
+========================================= */
+
+.bible-reader-panel {
+  display: block;
+  max-width: 100%;
+}
+
+.bible-reader-panel img {
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .bible-session-summary > button {
+    width: 100%;
   }
 }

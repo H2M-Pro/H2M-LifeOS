@@ -19,6 +19,11 @@ import Spiritual from "./components/sections/spiritual/Spiritual";
 import Health from "./components/sections/health/Health";
 import Reports from "./components/sections/reports/Reports";
 
+// Bible feature
+import BibleTranslations from "./features/bible/components/BibleTranslations";
+
+import { DialogProvider } from "./context/DialogContext";
+
 import "./App.css";
 
 function App() {
@@ -32,23 +37,28 @@ function App() {
 
   return (
     <BrowserRouter>
-      <DashboardLayout theme={theme} setTheme={setTheme}>
-        <Routes>
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+      <DialogProvider>
+        <DashboardLayout theme={theme} setTheme={setTheme}>
+          <Routes>
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
 
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/goals" element={<Goals />} />
-          <Route path="/planning" element={<Planning />} />
-          <Route path="/academics" element={<Academics />} />
-          <Route path="/skills" element={<Skills />} />
-          <Route path="/finance" element={<Finance />} />
-          <Route path="/spiritual" element={<Spiritual />} />
-          <Route path="/health" element={<Health />} />
-          <Route path="/reports" element={<Reports />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/goals" element={<Goals />} />
+            <Route path="/planning" element={<Planning />} />
+            <Route path="/academics" element={<Academics />} />
+            <Route path="/skills" element={<Skills />} />
+            <Route path="/finance" element={<Finance />} />
+            <Route path="/spiritual" element={<Spiritual />} />
+            <Route path="/health" element={<Health />} />
+            <Route path="/reports" element={<Reports />} />
 
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
-        </Routes>
-      </DashboardLayout>
+            {/* Bible */}
+            <Route path="/bible" element={<BibleTranslations />} />
+
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          </Routes>
+        </DashboardLayout>
+      </DialogProvider>
     </BrowserRouter>
   );
 }

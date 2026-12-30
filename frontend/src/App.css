@@ -865,3 +865,43 @@
     visibility: hidden;
   }
 }
+
+
+/* =================================
+   H2M LIFEOS CUSTOM DIALOG THEME
+================================= */
+
+.app-layout {
+  --dialog-surface: #ffffff;
+  --dialog-text: #0b1f3a;
+  --dialog-muted: #64748b;
+  --dialog-border: #e2e8f0;
+}
+
+.app-layout.dark {
+  --dialog-surface: #10233d;
+  --dialog-text: #f1f5f9;
+  --dialog-muted: #a3b2c7;
+  --dialog-border: #263b56;
+}
+
+.app-layout .h2m-confirm-dialog,
+.app-layout .h2m-toast {
+  background: var(--dialog-surface);
+  color: var(--dialog-text);
+  border-color: var(--dialog-border);
+}
+
+.app-layout .h2m-confirm-dialog p,
+.app-layout .h2m-toast-content p {
+  color: var(--dialog-muted);
+}
+
+.app-layout .h2m-dialog-cancel {
+  color: var(--dialog-text);
+  border-color: var(--dialog-border);
+}
+
+.app-layout .h2m-toast-close {
+  color: var(--dialog-muted);
+}

@@ -1,0 +1,134 @@
+
+.h2m-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 6, 23, 0.55);
+  backdrop-filter: blur(3px);
+  animation: h2mFadeIn 0.18s ease;
+}
+
+.h2m-confirm-dialog {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 16px;
+  background: var(--surface, #ffffff);
+  color: var(--text, #0b1f3a);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  animation: h2mDialogIn 0.2s ease;
+}
+
+.h2m-dialog-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #2563eb;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.h2m-dialog-icon.danger {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.h2m-confirm-dialog h2 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.h2m-confirm-dialog p {
+  margin: 0;
+  color: var(--muted, #64748b);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.h2m-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.h2m-dialog-actions button {
+  min-height: 40px;
+  padding: 0 17px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.h2m-dialog-cancel {
+  border: 1px solid var(--border, #e2e8f0);
+  background: transparent;
+  color: var(--text, #0b1f3a);
+}
+
+.h2m-dialog-cancel:hover {
+  background: rgba(100, 116, 139, 0.1);
+}
+
+.h2m-dialog-confirm {
+  border: 1px solid #2563eb;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.h2m-dialog-confirm:hover {
+  background: #1d4ed8;
+}
+
+.h2m-dialog-confirm.danger {
+  border-color: #dc2626;
+  background: #dc2626;
+}
+
+.h2m-dialog-confirm.danger:hover {
+  background: #b91c1c;
+}
+
+@keyframes h2mFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes h2mDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .h2m-confirm-dialog {
+    padding: 22px;
+  }
+
+  .h2m-dialog-actions {
+    flex-direction: column-reverse;
+  }
+
+  .h2m-dialog-actions button {
+    width: 100%;
+  }
+}
