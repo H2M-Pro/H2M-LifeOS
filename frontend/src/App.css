@@ -1455,3 +1455,595 @@ select {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =====================================================
+   H2M LIFE OS - PROFESSIONAL LOGOUT EXPERIENCE
+===================================================== */
+
+/* =====================================================
+   SIDEBAR LOGOUT AREA
+===================================================== */
+
+.sidebar-logout {
+  margin-top: auto;
+  padding: 18px 15px 20px;
+  border-top: 1px solid var(--border-color, rgba(128, 128, 128, 0.15));
+}
+
+.sidebar-logout-button {
+  width: 100%;
+  min-height: 65px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px 12px;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  background: transparent;
+  color: #64748b;
+
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.sidebar-logout-button:hover {
+  background: rgba(239, 68, 68, 0.07);
+  border-color: rgba(239, 68, 68, 0.13);
+  color: #dc2626;
+  transform: translateX(2px);
+}
+
+.sidebar-logout-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sidebar-logout-icon {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: rgba(239, 68, 68, 0.08);
+  color: #dc5555;
+
+  transition: background 0.25s ease;
+}
+
+.sidebar-logout-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.sidebar-logout-button:hover .sidebar-logout-icon {
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.sidebar-logout-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebar-logout-text strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sidebar-logout-text small {
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.sidebar-logout-arrow {
+  font-size: 17px;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: all 0.25s ease;
+}
+
+.sidebar-logout-button:hover .sidebar-logout-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Dark sidebar */
+
+.dark .sidebar-logout {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.dark .sidebar-logout-button {
+  color: #94a3b8;
+}
+
+.dark .sidebar-logout-button:hover {
+  background: rgba(248, 113, 113, 0.08);
+  border-color: rgba(248, 113, 113, 0.15);
+  color: #f87171;
+}
+
+.dark .sidebar-logout-icon {
+  background: rgba(248, 113, 113, 0.1);
+  color: #f87171;
+}
+
+.dark .sidebar-logout-text small {
+  color: #71849b;
+}
+
+/* =====================================================
+   MODAL BACKDROP
+===================================================== */
+
+.logout-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(5, 15, 30, 0.68);
+
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+
+  animation: logoutBackdropIn 0.2s ease;
+}
+
+/* =====================================================
+   LOGOUT DIALOG
+===================================================== */
+
+.logout-dialog {
+  position: relative;
+
+  width: 100%;
+  max-width: 440px;
+
+  padding: 34px;
+
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 20px;
+
+  background: #ffffff;
+  color: #0f172a;
+
+  box-shadow:
+    0 25px 80px rgba(0, 0, 0, 0.25),
+    0 5px 20px rgba(0, 0, 0, 0.08);
+
+  animation: logoutDialogIn 0.25s ease;
+}
+
+/* Dark mode */
+
+.dark .logout-dialog {
+  background: #10223b;
+  color: #f8fafc;
+
+  border-color: rgba(255, 255, 255, 0.09);
+
+  box-shadow: 0 25px 90px rgba(0, 0, 0, 0.45);
+}
+
+/* =====================================================
+   CLOSE BUTTON
+===================================================== */
+
+.logout-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #f1f5f9;
+  color: #64748b;
+
+  font-size: 22px;
+  line-height: 1;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logout-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.dark .logout-close {
+  background: #1e3552;
+  color: #94a3b8;
+}
+
+.dark .logout-close:hover {
+  background: #294665;
+  color: #ffffff;
+}
+
+/* =====================================================
+   LOGOUT ICON
+===================================================== */
+
+.logout-dialog-icon {
+  width: 62px;
+  height: 62px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 24px;
+
+  border-radius: 17px;
+
+  background: rgba(239, 68, 68, 0.09);
+  color: #dc4444;
+}
+
+.logout-dialog-icon svg {
+  width: 29px;
+  height: 29px;
+}
+
+.dark .logout-dialog-icon {
+  background: rgba(248, 113, 113, 0.12);
+  color: #f87171;
+}
+
+/* =====================================================
+   DIALOG CONTENT
+===================================================== */
+
+.logout-dialog-content {
+  margin-bottom: 25px;
+}
+
+.logout-eyebrow {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: #2563eb;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.dark .logout-eyebrow {
+  color: #60a5fa;
+}
+
+.logout-dialog-content h2 {
+  margin: 0 0 12px;
+
+  color: inherit;
+
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  line-height: 1.25;
+}
+
+.logout-dialog-content p {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.dark .logout-dialog-content p {
+  color: #a2b3c8;
+}
+
+/* =====================================================
+   SESSION INFORMATION
+===================================================== */
+
+.logout-session-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px;
+
+  margin-bottom: 25px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+
+  background: #f8fafc;
+}
+
+.dark .logout-session-info {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.logout-session-indicator {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.1);
+}
+
+.logout-session-info div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.logout-session-info strong {
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.logout-session-info small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.dark .logout-session-info strong {
+  color: #e2e8f0;
+}
+
+/* =====================================================
+   DIALOG ACTION BUTTONS
+===================================================== */
+
+.logout-dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logout-dialog-actions button {
+  min-height: 47px;
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  border-radius: 10px;
+
+  font-size: 12px;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.logout-dialog-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.logout-stay-button {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+}
+
+.logout-stay-button:hover:not(:disabled) {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.dark .logout-stay-button {
+  background: #1a304c;
+  border-color: #29415d;
+  color: #dbeafe;
+}
+
+.dark .logout-stay-button:hover:not(:disabled) {
+  background: #243e5e;
+}
+
+.logout-confirm-button {
+  border: 1px solid #dc2626;
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.logout-confirm-button:hover:not(:disabled) {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  transform: translateY(-1px);
+}
+
+.logout-confirm-button span:last-child {
+  font-size: 17px;
+}
+
+/* =====================================================
+   LOADING SPINNER
+===================================================== */
+
+.logout-spinner {
+  width: 15px;
+  height: 15px;
+
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+
+  border-radius: 50%;
+
+  animation: logoutSpin 0.7s linear infinite;
+}
+
+/* =====================================================
+   DIALOG FOOTER
+===================================================== */
+
+.logout-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin-top: 24px;
+  padding-top: 18px;
+
+  border-top: 1px solid #e2e8f0;
+}
+
+.dark .logout-dialog-footer {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.logout-dialog-footer span {
+  color: #2563eb;
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.dark .logout-dialog-footer span {
+  color: #60a5fa;
+}
+
+.logout-dialog-footer p {
+  margin: 0;
+
+  color: #94a3b8;
+
+  font-size: 10px;
+}
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes logoutBackdropIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes logoutDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes logoutSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 480px) {
+  .sidebar-logout {
+    padding: 14px 12px;
+  }
+
+  .logout-dialog {
+    padding: 27px 22px;
+    border-radius: 17px;
+  }
+
+  .logout-dialog-content h2 {
+    font-size: 22px;
+  }
+
+  .logout-dialog-actions {
+    flex-direction: column-reverse;
+  }
+
+  .logout-dialog-actions button {
+    width: 100%;
+    flex: auto;
+  }
+
+  .logout-dialog-footer {
+    margin-top: 20px;
+  }
+}
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+.sidebar-logout-button:focus-visible,
+.logout-dialog-actions button:focus-visible,
+.logout-close:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logout-backdrop,
+  .logout-dialog,
+  .logout-spinner {
+    animation: none;
+  }
+
+  .sidebar-logout-button,
+  .logout-dialog-actions button,
+  .logout-close {
+    transition: none;
+  }
+}
