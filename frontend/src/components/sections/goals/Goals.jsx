@@ -280,10 +280,10 @@ function Goals() {
 
           <h1>Goals & Objectives</h1>
 
-          <p>
+          {/* <p>
             Define your vision, establish clear objectives
             and track your progress throughout 2027.
-          </p>
+          </p> */}
         </div>
 
         {/* <div className="goals-year-badge">
@@ -378,7 +378,7 @@ function Goals() {
         <div className="goals-progress-heading">
           <div>
             <h2>Annual Progress</h2>
-            <p>Track your progress across all eight goals.</p>
+            <p>Track My progress across all eight goals.</p>
           </div>
 
           <strong>{overallProgress}%</strong>

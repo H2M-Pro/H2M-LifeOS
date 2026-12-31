@@ -3134,3 +3134,171 @@
     height: 48px;
   }
 }
+
+/* =========================================
+   END-OF-YEAR COLLAPSIBLE HEADER
+========================================= */
+
+.end-year-toggle {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0 48px 0 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.end-year-toggle .end-year-header {
+  margin-bottom: 0;
+}
+
+.end-year-toggle-icon {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-color, #cbd5e1);
+  border-radius: 50%;
+  color: #2563eb;
+  font-size: 26px;
+  font-weight: 500;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.end-year-toggle:hover .end-year-toggle-icon {
+  background: #dbeafe;
+}
+
+.end-year-content {
+  margin-top: 24px;
+  animation: endYearOpen 0.25s ease;
+}
+
+@keyframes endYearOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* DARK THEME */
+
+.app-layout.dark .end-year-toggle-icon {
+  border-color: #49617e;
+  color: #93c5fd;
+}
+
+.app-layout.dark .end-year-toggle:hover .end-year-toggle-icon {
+  background: #1e3a5f;
+}
+
+@media (max-width: 600px) {
+  .end-year-toggle {
+    padding-right: 42px;
+  }
+
+  .end-year-toggle-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 23px;
+  }
+}
+
+/* =========================================
+   COLLAPSIBLE REVIEW DASHBOARD
+========================================= */
+
+.review-dashboard-toggle {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0 48px 0 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.review-dashboard-toggle .review-dashboard-header {
+  margin-bottom: 0;
+}
+
+.review-dashboard-toggle-icon {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-color, #cbd5e1);
+  border-radius: 50%;
+  color: #2563eb;
+  font-size: 26px;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.review-dashboard-toggle:hover
+.review-dashboard-toggle-icon {
+  background: #dbeafe;
+}
+
+.review-dashboard-content {
+  margin-top: 24px;
+  animation: reviewDashboardOpen 0.25s ease;
+}
+
+@keyframes reviewDashboardOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* DARK THEME */
+
+.app-layout.dark .review-dashboard-toggle-icon {
+  border-color: #49617e;
+  color: #93c5fd;
+}
+
+.app-layout.dark .review-dashboard-toggle:hover
+.review-dashboard-toggle-icon {
+  background: #1e3a5f;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+  .review-dashboard-toggle {
+    padding-right: 42px;
+  }
+
+  .review-dashboard-toggle-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 23px;
+  }
+}

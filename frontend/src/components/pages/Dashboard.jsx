@@ -3,22 +3,38 @@ import { useEffect, useState } from "react";
 import TypewriterText from "../common/TypewriterText";
 import { Link } from "react-router-dom";
 
+// Calculate the remaining time until 1 January 2028.
 function getTimeRemaining() {
   const now = new Date();
   const deadline = new Date(2028, 0, 1, 0, 0, 0);
-  const difference = Math.max(0, deadline.getTime() - now.getTime());
+
+  const difference = Math.max(
+    0,
+    deadline.getTime() - now.getTime()
+  );
 
   return {
-    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-    minutes: Math.floor((difference / (1000 * 60)) % 60),
-    seconds: Math.floor((difference / 1000) % 60),
+    days: Math.floor(
+      difference / (1000 * 60 * 60 * 24)
+    ),
+    hours: Math.floor(
+      (difference / (1000 * 60 * 60)) % 24
+    ),
+    minutes: Math.floor(
+      (difference / (1000 * 60)) % 60
+    ),
+    seconds: Math.floor(
+      (difference / 1000) % 60
+    ),
   };
 }
 
 function Dashboard() {
-  const [timeRemaining, setTimeRemaining] = useState(getTimeRemaining);
+  const [timeRemaining, setTimeRemaining] = useState(
+    getTimeRemaining
+  );
 
+  // Update countdown every second.
   useEffect(() => {
     const interval = setInterval(() => {
       setTimeRemaining(getTimeRemaining());
@@ -27,6 +43,7 @@ function Dashboard() {
     return () => clearInterval(interval);
   }, []);
 
+  // Dashboard overview categories.
   const overviewCards = [
     {
       title: "Spiritual Life",
@@ -89,10 +106,14 @@ function Dashboard() {
   return (
     <div className="dashboard-page">
 
-      {/* WELCOME SECTION */}
+      {/* =================================
+          WELCOME SECTION
+      ================================== */}
       <section className="dashboard-welcome">
 
+        {/* WELCOME MESSAGE */}
         <div className="welcome-message">
+
           <span className="section-eyebrow">
             MY JOURNEY 2027
           </span>
@@ -100,7 +121,7 @@ function Dashboard() {
           <h2>
             Welcome{" "}
             <TypewriterText
-              text="Humphrey"
+              text="Humphrey H"
               speed={150}
               pause={2500}
             />
@@ -110,22 +131,27 @@ function Dashboard() {
             Rooted in God. Disciplined in Growth.
             Established for Impact.
           </p>
+
         </div>
 
-        {/* UNIFIED YEAR AND COUNTDOWN CONTAINER */}
+        {/* =================================
+            YEAR AND COUNTDOWN CONTAINER
+        ================================== */}
         <div className="welcome-year-container">
 
-          {/* ANIMATED YEAR AREA */}
+          {/* FLOATING BUBBLES */}
+          <div
+            className="year-bubbles"
+            aria-hidden="true"
+          >
+            {Array.from({ length: 15 }, (_, index) => (
+              <span key={index}></span>
+            ))}
+          </div>
+
+          {/* YEAR BADGE */}
           <div className="welcome-year-wrapper">
 
-            {/* FLOATING BUBBLES */}
-            <div className="year-bubbles">
-              {Array.from({ length: 9 }, (_, index) => (
-                <span key={index}></span>
-              ))}
-            </div>
-
-            {/* YEAR BADGE */}
             <div className="welcome-year">
               <span>YEAR</span>
               <strong>2027</strong>
@@ -133,7 +159,7 @@ function Dashboard() {
 
           </div>
 
-          {/* DIVIDER */}
+          {/* VERTICAL DIVIDER */}
           <div className="year-countdown-divider"></div>
 
           {/* COUNTDOWN */}
@@ -143,7 +169,9 @@ function Dashboard() {
               TIME REMAINING
             </span>
 
+            {/* DAYS */}
             <div className="countdown-main">
+
               <strong className="countdown-days">
                 {timeRemaining.days}
               </strong>
@@ -151,8 +179,10 @@ function Dashboard() {
               <span className="countdown-days-label">
                 DAYS
               </span>
+
             </div>
 
+            {/* HOURS, MINUTES AND SECONDS */}
             <div className="countdown-details">
 
               <div>
@@ -188,25 +218,34 @@ function Dashboard() {
 
       </section>
 
-      {/* LIFE OVERVIEW */}
+      {/* =================================
+          LIFE OVERVIEW
+      ================================== */}
       <section className="dashboard-section">
 
         <div className="section-heading">
+
           <div>
             <h2>My Life Overview</h2>
+
             <p>
               Eight areas of intentional personal development.
             </p>
           </div>
+
         </div>
 
+        {/* OVERVIEW CARDS */}
         <div className="overview-grid">
+
           {overviewCards.map((card) => (
+
             <Link
               to={card.path}
               className={`overview-card ${card.color}`}
               key={card.title}
             >
+
               <div className="overview-icon">
                 {card.icon}
               </div>
@@ -218,26 +257,35 @@ function Dashboard() {
               <span className="card-link">
                 Explore area →
               </span>
+
             </Link>
+
           ))}
+
         </div>
 
       </section>
 
-      {/* DIRECTION SECTION */}
+      {/* =================================
+          DIRECTION SECTION
+      ================================== */}
       <section className="dashboard-focus">
 
         <div>
+
           <span className="section-eyebrow">
             MY DIRECTION
           </span>
 
-          <h2>Build with intention.</h2>
+          <h2>
+            Build with intention.
+          </h2>
 
           <p>
             Turn annual objectives into quarterly milestones,
             monthly targets, weekly priorities and daily actions.
           </p>
+
         </div>
 
       </section>
