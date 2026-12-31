@@ -1,0 +1,1464 @@
+/* ==========================================================
+   H2M LIFEOS — ACADEMIC MANAGEMENT
+   Premium Academic Dashboard
+   Blue Theatrical Spotlight Edition
+   ========================================================== */
+
+/* ==========================================================
+   GLOBAL HORIZONTAL SCROLL PREVENTION
+   Vertical scrolling remains enabled
+   ========================================================== */
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.academics-page {
+  --academic-blue: #3b82f6;
+  --academic-blue-light: #60a5fa;
+  --academic-radius: 16px;
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  overflow-x: clip;
+
+  color: var(--text-primary);
+  animation: academicEnter .4s ease both;
+}
+
+/* ==========================================================
+   FIXED BLUE THEATRICAL SPOTLIGHT
+   Stationary source with moving beam
+   ========================================================== */
+
+.academics-page::before {
+  content: "";
+
+  position: fixed;
+  z-index: -1;
+  top: -35px;
+  left: 50%;
+
+  width: 190px;
+  height: 110px;
+
+  transform: translateX(-50%);
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(65, 105, 255, .75) 0%,
+    rgba(45, 85, 255, .42) 25%,
+    rgba(35, 65, 220, .16) 48%,
+    transparent 75%
+  );
+
+  filter: blur(22px);
+  opacity: .9;
+}
+
+.academics-page::after {
+  content: "";
+
+  position: fixed;
+  z-index: -1;
+  top: 15px;
+  left: 50%;
+
+  width: min(650px, 75vw);
+  height: 75vh;
+
+  transform-origin: 50% 0%;
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(65, 100, 255, .32) 0%,
+    rgba(55, 85, 255, .19) 22%,
+    rgba(45, 70, 220, .10) 48%,
+    rgba(40, 65, 200, .035) 72%,
+    transparent 100%
+  );
+
+  clip-path: polygon(
+    46% 0%,
+    54% 0%,
+    100% 100%,
+    0% 100%
+  );
+
+  filter: blur(35px);
+  opacity: .75;
+
+  animation: blueSpotlightMovement 12s ease-in-out infinite alternate;
+}
+
+@keyframes blueSpotlightMovement {
+  0% {
+    transform: translateX(-50%) rotate(-24deg);
+    opacity: .55;
+  }
+
+  25% {
+    transform: translateX(-50%) rotate(-12deg);
+    opacity: .75;
+  }
+
+  50% {
+    transform: translateX(-50%) rotate(0deg);
+    opacity: .85;
+  }
+
+  75% {
+    transform: translateX(-50%) rotate(12deg);
+    opacity: .75;
+  }
+
+  100% {
+    transform: translateX(-50%) rotate(24deg);
+    opacity: .55;
+  }
+}
+
+/* Disable spotlight in light theme */
+
+[data-theme="light"] .academics-page::before,
+[data-theme="light"] .academics-page::after,
+.light-theme .academics-page::before,
+.light-theme .academics-page::after {
+  display: none;
+}
+
+/* ==========================================================
+   PAGE ENTRANCE
+   ========================================================== */
+
+@keyframes academicEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================
+   PAGE HEADER
+   ========================================================== */
+
+.academics-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.academics-eyebrow {
+  display: block;
+  margin-bottom: 10px;
+
+  color: var(--academic-blue-light);
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.academics-header h1 {
+  margin: 0;
+
+  font-size: clamp(27px, 3vw, 35px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  line-height: 1.2;
+}
+
+.academics-header p {
+  max-width: 590px;
+  margin: 12px 0 0;
+
+  color: var(--text-secondary);
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ==========================================================
+   GPA CARD
+   ========================================================== */
+
+.academic-gpa-card {
+  position: relative;
+
+  min-width: 175px;
+  padding: 20px 25px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(59, 130, 246, .28);
+  border-radius: 17px;
+
+  background: linear-gradient(
+    145deg,
+    var(--card-bg),
+    var(--section-bg)
+  );
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .10);
+
+  transition:
+    transform .25s ease,
+    border-color .25s ease;
+
+  animation: faithfulCard 4s ease-in-out infinite;
+}
+
+.academic-gpa-card::before {
+  content: "";
+
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 15%;
+
+  width: 70%;
+  height: 2px;
+
+  background: var(--academic-blue);
+}
+
+.academic-gpa-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--academic-blue);
+}
+
+.academic-gpa-card span {
+  color: var(--text-secondary);
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.academic-gpa-card strong {
+  position: relative;
+
+  margin: 8px 0;
+
+  color: var(--academic-blue-light);
+
+  font-size: 39px;
+  font-weight: 850;
+  letter-spacing: -1px;
+
+  animation: gpaFaithGlow 3s ease-in-out infinite;
+}
+
+.academic-gpa-card strong::after {
+  content: "✦";
+
+  position: absolute;
+  top: 0;
+  right: -22px;
+
+  color: #60a5fa;
+
+  font-size: 12px;
+
+  animation: faithSparkle 2s ease-in-out infinite;
+}
+
+.academic-gpa-card small {
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+@keyframes faithfulCard {
+  0%, 100% {
+    box-shadow: 0 8px 25px rgba(37, 99, 235, .06);
+  }
+
+  50% {
+    box-shadow: 0 10px 35px rgba(37, 99, 235, .18);
+  }
+}
+
+@keyframes gpaFaithGlow {
+  0%, 100% {
+    text-shadow: 0 0 0 transparent;
+    transform: scale(1);
+  }
+
+  50% {
+    text-shadow: 0 0 14px rgba(96, 165, 250, .4);
+    transform: scale(1.05);
+  }
+}
+
+@keyframes faithSparkle {
+  0%, 100% {
+    opacity: .3;
+    transform: scale(.7) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.3) rotate(90deg);
+  }
+}
+
+/* ==========================================================
+   ACADEMIC GOAL
+   ========================================================== */
+
+.academic-goal-card {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+
+  padding: 25px;
+  margin-bottom: 35px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border-color);
+  border-radius: var(--academic-radius);
+
+  background: var(--card-bg);
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .045);
+
+  transition:
+    transform .25s ease,
+    border-color .25s ease;
+}
+
+.academic-goal-card::before {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+
+  width: 3px;
+
+  border-radius: 5px;
+  background: var(--academic-blue);
+}
+
+.academic-goal-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(59, 130, 246, .5);
+}
+
+.academic-goal-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 13px;
+  background: rgba(59, 130, 246, .12);
+
+  color: var(--academic-blue-light);
+  font-size: 22px;
+}
+
+.academic-goal-card h2 {
+  margin: 1px 0 9px;
+
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.academic-goal-card p {
+  max-width: 850px;
+  margin: 0;
+
+  color: var(--text-secondary);
+
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* ==========================================================
+   SECTION HEADINGS
+   ========================================================== */
+
+.academic-section,
+.academic-generated-preview {
+  min-width: 0;
+  margin-bottom: 38px;
+}
+
+.academic-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+
+  margin-bottom: 23px;
+}
+
+.academic-section-heading h2 {
+  margin: 0;
+
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.academic-section-heading p {
+  margin: 8px 0 0;
+
+  color: var(--text-secondary);
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ==========================================================
+   YEAR GROUPS
+   ========================================================== */
+
+.academic-year {
+  margin-bottom: 28px;
+}
+
+.academic-year-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 13px;
+  padding: 0 4px;
+}
+
+.academic-year-heading h3 {
+  margin: 0;
+
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.academic-year-heading span {
+  padding: 7px 12px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+
+  background: var(--section-bg);
+  color: var(--text-secondary);
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ==========================================================
+   SEMESTER ACCORDIONS
+   ========================================================== */
+
+.academic-semester {
+  margin-bottom: 12px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+
+  background: var(--card-bg);
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, .035);
+
+  transition:
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+.academic-semester:hover {
+  border-color: rgba(59, 130, 246, .55);
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .07);
+}
+
+.academic-semester-toggle {
+  width: 100%;
+  min-height: 83px;
+  padding: 17px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  border: none;
+
+  background: transparent;
+  color: var(--text-primary);
+
+  text-align: left;
+  cursor: pointer;
+
+  transition: background .2s ease;
+}
+
+.academic-semester-toggle:hover {
+  background: var(--hover-bg);
+}
+
+.academic-semester-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.academic-expand-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(59, 130, 246, .25);
+  border-radius: 11px;
+
+  background: rgba(59, 130, 246, .10);
+  color: var(--academic-blue-light);
+
+  font-size: 22px;
+  font-weight: 600;
+
+  transition:
+    transform .2s ease,
+    background .2s ease;
+}
+
+.academic-semester-toggle:hover .academic-expand-icon {
+  background: rgba(59, 130, 246, .2);
+}
+
+.academic-semester-heading strong {
+  display: block;
+
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.academic-semester-heading small {
+  display: block;
+  margin-top: 6px;
+
+  color: var(--text-secondary);
+
+  font-size: 10px;
+}
+
+.academic-semester-credits {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.academic-semester-credits strong {
+  color: var(--academic-blue-light);
+
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.academic-semester-credits small {
+  color: var(--text-secondary);
+  font-size: 9px;
+}
+
+/* ==========================================================
+   COURSE CONTENT
+   ========================================================== */
+
+.academic-course-content {
+  padding: 0 19px 18px;
+
+  border-top: 1px solid var(--border-color);
+
+  animation: academicContentEnter .25s ease both;
+}
+
+@keyframes academicContentEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.academic-table-wrapper {
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--academic-blue) transparent;
+}
+
+.academic-course-table {
+  width: 100%;
+  min-width: 620px;
+
+  border-collapse: collapse;
+}
+
+.academic-course-table th {
+  padding: 15px;
+
+  background: var(--section-bg);
+  color: var(--text-secondary);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.academic-course-table td {
+  padding: 15px;
+
+  border-bottom: 1px solid var(--border-color);
+
+  color: var(--text-primary);
+  font-size: 11px;
+}
+
+.academic-course-table tbody tr {
+  transition: background .2s ease;
+}
+
+.academic-course-table tbody tr:hover {
+  background: var(--hover-bg);
+}
+
+.academic-course-table td strong {
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.academic-selected-label {
+  display: inline-block;
+
+  margin-left: 9px;
+  padding: 5px 9px;
+
+  border-radius: 20px;
+
+  background: rgba(59, 130, 246, .13);
+  color: var(--academic-blue-light);
+
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.academic-course-type {
+  display: inline-flex;
+
+  padding: 6px 10px;
+
+  border-radius: 20px;
+
+  font-size: 9px;
+  font-weight: 750;
+}
+
+.academic-course-type.core {
+  background: rgba(59, 130, 246, .12);
+  color: var(--academic-blue-light);
+}
+
+.academic-course-type.elective {
+  background: var(--section-bg);
+  color: var(--text-secondary);
+
+  border: 1px solid var(--border-color);
+}
+
+.academic-course-note {
+  margin: 13px 0 0;
+
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+/* ==========================================================
+   TIMETABLE CARD
+   ========================================================== */
+
+.academic-timetable-editor {
+  padding: 25px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+
+  background: var(--card-bg);
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .055);
+
+  transition:
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+.academic-timetable-editor:hover {
+  border-color: rgba(59, 130, 246, .45);
+
+  box-shadow: 0 13px 35px rgba(0, 0, 0, .085);
+}
+
+.academic-timetable-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  margin-bottom: 25px;
+}
+
+.academic-timetable-title h3 {
+  margin: 0;
+
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.academic-timetable-title p {
+  margin: 7px 0 0;
+
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.academic-session-count {
+  padding: 9px 13px;
+
+  border: 1px solid rgba(59, 130, 246, .25);
+  border-radius: 9px;
+
+  background: rgba(59, 130, 246, .10);
+  color: var(--academic-blue-light);
+
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+/* ==========================================================
+   YEAR AND SEMESTER FILTERS
+   ========================================================== */
+
+.academic-timetable-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+
+  padding: 22px;
+  margin-bottom: 18px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+
+  background: var(--section-bg);
+}
+
+.academic-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.academic-filter-group label {
+  color: var(--text-primary);
+
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.academic-filter-group select {
+  width: 100%;
+  min-height: 47px;
+
+  padding: 0 15px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  outline: none;
+
+  background: var(--input-bg);
+  color: var(--text-primary);
+
+  font-family: inherit;
+  font-size: 12px;
+
+  cursor: pointer;
+
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+.academic-filter-group select:hover,
+.academic-filter-group select:focus {
+  border-color: var(--academic-blue);
+}
+
+.academic-filter-group select:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, .13);
+}
+
+/* ==========================================================
+   SELECTED SEMESTER
+   ========================================================== */
+
+.academic-selected-semester {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px 12px;
+
+  padding: 17px 19px;
+  margin-bottom: 22px;
+
+  border: 1px solid rgba(59, 130, 246, .23);
+  border-left: 4px solid var(--academic-blue);
+  border-radius: 11px;
+
+  background: rgba(59, 130, 246, .065);
+}
+
+.academic-selected-semester span {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.academic-selected-semester strong {
+  color: var(--academic-blue-light);
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.academic-selected-semester small {
+  margin-left: auto;
+
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+/* ==========================================================
+   WEEKLY TIMETABLE TABLE
+   ========================================================== */
+
+.academic-timetable-table {
+  width: 100%;
+  min-width: 650px;
+
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.academic-timetable-table th {
+  padding: 16px;
+
+  border-bottom: 1px solid var(--border-color);
+
+  background: var(--section-bg);
+  color: var(--text-secondary);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+}
+
+.academic-timetable-table th:first-child {
+  border-radius: 10px 0 0 0;
+}
+
+.academic-timetable-table th:last-child {
+  border-radius: 0 10px 0 0;
+}
+
+.academic-timetable-table td {
+  padding: 13px 15px;
+
+  border-bottom: 1px solid var(--border-color);
+
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+.academic-timetable-table tbody tr {
+  transition: background .2s ease;
+}
+
+.academic-timetable-table tbody tr:hover {
+  background: var(--hover-bg);
+}
+
+.academic-day-name {
+  width: 17%;
+  min-width: 95px;
+
+  color: var(--text-primary);
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+/* ==========================================================
+   COURSE SELECT — DARK DROPDOWN
+   ========================================================== */
+
+.academic-timetable-table select {
+  display: block;
+
+  width: 100%;
+  min-width: 190px;
+  min-height: 45px;
+
+  padding: 0 13px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  outline: none;
+
+  background: var(--input-bg);
+  color: var(--text-primary);
+
+  font-family: inherit;
+  font-size: 11px;
+
+  cursor: pointer;
+  color-scheme: dark;
+
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+.academic-timetable-table select:hover {
+  border-color: var(--academic-blue);
+}
+
+.academic-timetable-table select:focus {
+  border-color: var(--academic-blue);
+
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, .12);
+}
+
+.academic-timetable-table select option,
+.academic-filter-group select option {
+  background-color: #142235;
+  color: #ffffff;
+  padding: 12px;
+}
+
+.academic-timetable-table select option:checked,
+.academic-filter-group select option:checked {
+  background-color: #2563EB;
+  color: #ffffff;
+}
+
+.academic-timetable-table select option[value=""],
+.academic-filter-group select option[value=""] {
+  color: #aab7c8;
+}
+
+/* ==========================================================
+   ACTION BUTTONS
+   ========================================================== */
+
+.academic-timetable-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: 24px;
+  padding-top: 20px;
+
+  border-top: 1px solid var(--border-color);
+}
+
+.academic-generate-button,
+.academic-print-button {
+  min-height: 45px;
+  padding: 0 20px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    opacity .2s ease;
+}
+
+.academic-generate-button {
+  background: var(--academic-blue);
+  color: #fff;
+
+  box-shadow: 0 5px 15px rgba(37, 99, 235, .22);
+}
+
+.academic-generate-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 20px rgba(37, 99, 235, .3);
+}
+
+.academic-print-button {
+  border-color: var(--border-color);
+
+  background: var(--section-bg);
+  color: var(--text-primary);
+}
+
+.academic-print-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--academic-blue);
+}
+
+.academic-print-button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* ==========================================================
+   GENERATED PREVIEW
+   ========================================================== */
+
+.academic-generated-preview {
+  padding: 25px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+
+  background: var(--card-bg);
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .05);
+
+  animation: academicContentEnter .3s ease both;
+}
+
+.academic-print-area {
+  padding: 32px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+
+  background: #fff;
+  color: #172033;
+}
+
+/* ==========================================================
+   DOCUMENT BRANDING
+   ========================================================== */
+
+.academic-print-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin-bottom: 28px;
+
+  text-align: center;
+}
+
+.academic-print-brand img {
+  width: 88px;
+  height: 88px;
+
+  margin-bottom: 12px;
+
+  border-radius: 17px;
+  object-fit: cover;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, .12);
+}
+
+.academic-print-brand h2 {
+  margin: 0;
+
+  color: #0B1F3A;
+
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.academic-print-brand h3 {
+  margin: 9px 0 5px;
+
+  color: #2563EB;
+
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.academic-print-brand p {
+  margin: 5px 0;
+
+  color: #64748b;
+  font-size: 10px;
+}
+
+.academic-print-semester {
+  margin-top: 8px;
+
+  color: #0B1F3A;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* ==========================================================
+   DOCUMENT TABLE
+   ========================================================== */
+
+.academic-print-table {
+  width: 100%;
+
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.academic-print-table th,
+.academic-print-table td {
+  padding: 14px 12px;
+
+  border: 1px solid #dbe2ea;
+
+  text-align: left;
+  font-size: 10px;
+
+  overflow-wrap: anywhere;
+}
+
+.academic-print-table th {
+  background: #0B1F3A;
+  color: #fff;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .6px;
+}
+
+.academic-print-table td {
+  color: #172033;
+}
+
+.academic-print-table tbody tr:nth-child(even) {
+  background: #f5f8fc;
+}
+
+.academic-print-motto {
+  margin: 25px 0 0;
+
+  color: #64748b;
+
+  font-size: 10px;
+  font-style: italic;
+  text-align: center;
+}
+
+/* ==========================================================
+   RESPONSIVE TABLET
+   ========================================================== */
+
+@media (max-width: 900px) {
+  .academic-timetable-editor {
+    padding: 19px;
+  }
+
+  .academic-print-area {
+    padding: 22px;
+  }
+
+  .academics-page::after {
+    width: 80vw;
+  }
+}
+
+/* ==========================================================
+   RESPONSIVE MOBILE
+   ========================================================== */
+
+@media (max-width: 768px) {
+  .academics-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .academic-gpa-card {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .academic-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .academic-timetable-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .academic-timetable-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .academic-timetable-actions button {
+    width: 100%;
+  }
+
+  .academic-generated-preview {
+    padding: 14px;
+  }
+
+  .academics-page::after {
+    width: 95vw;
+    height: 65vh;
+  }
+}
+
+/* ==========================================================
+   SMALL MOBILE
+   ========================================================== */
+
+@media (max-width: 600px) {
+  .academics-header h1 {
+    font-size: 26px;
+  }
+
+  .academic-goal-card {
+    padding: 17px;
+  }
+
+  .academic-timetable-editor {
+    padding: 14px;
+  }
+
+  .academic-timetable-filters {
+    grid-template-columns: 1fr;
+
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .academic-selected-semester {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .academic-selected-semester small {
+    margin-left: 0;
+  }
+
+  .academic-semester-toggle {
+    padding: 14px;
+  }
+
+  .academic-semester-heading {
+    gap: 10px;
+  }
+
+  .academic-semester-heading small {
+    max-width: 190px;
+    line-height: 1.5;
+  }
+
+  .academic-semester-credits {
+    flex-shrink: 0;
+  }
+
+  .academic-course-content {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .academics-page::after {
+    width: 100vw;
+    height: 55vh;
+
+    filter: blur(25px);
+  }
+}
+
+/* ==========================================================
+   ACCESSIBILITY
+   ========================================================== */
+
+.academic-semester-toggle:focus-visible,
+.academic-generate-button:focus-visible,
+.academic-print-button:focus-visible,
+.academic-timetable-table select:focus-visible,
+.academic-filter-group select:focus-visible {
+  outline: 2px solid var(--academic-blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .academics-page,
+  .academics-page::after,
+  .academic-gpa-card,
+  .academic-gpa-card strong,
+  .academic-gpa-card strong::after {
+    animation: none !important;
+  }
+
+  .academics-page::after {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==========================================================
+   PRINT / SAVE AS PDF
+   ========================================================== */
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  html,
+  body,
+  #root {
+    width: auto !important;
+    max-width: none !important;
+
+    min-width: 0 !important;
+
+    overflow: visible !important;
+
+    background: #fff !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .academic-print-area,
+  .academic-print-area * {
+    visibility: visible !important;
+  }
+
+  .academic-print-area {
+    position: absolute !important;
+
+    top: 0 !important;
+    left: 0 !important;
+
+    width: 100% !important;
+
+    padding: 8px !important;
+    margin: 0 !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    background: #fff !important;
+    color: #172033 !important;
+
+    box-shadow: none !important;
+  }
+
+  .academic-print-brand img {
+    width: 68px !important;
+    height: 68px !important;
+
+    border-radius: 12px !important;
+  }
+
+  .academic-print-brand h2 {
+    font-size: 21px !important;
+  }
+
+  .academic-print-table {
+    width: 100% !important;
+
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+  }
+
+  .academic-print-table th {
+    background: #0B1F3A !important;
+    color: #fff !important;
+
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .academic-print-table tbody tr:nth-child(even) {
+    background: #f5f8fc !important;
+
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .academic-print-table th,
+  .academic-print-table td {
+    padding: 11px !important;
+    font-size: 10px !important;
+  }
+
+  .academic-print-motto {
+    margin-top: 18px !important;
+  }
+}
