@@ -1,6 +1,5 @@
 
 import { useEffect, useState } from "react";
-
 import {
   BrowserRouter,
   Routes,
@@ -29,6 +28,9 @@ import Spiritual from "./components/sections/spiritual/Spiritual";
 import Health from "./components/sections/health/Health";
 import Reports from "./components/sections/reports/Reports";
 
+// Financial transaction feature
+import FinancialTransactionForm from "./features/financial/FinancialTransactionForm";
+
 // Bible feature
 import BibleTranslations from "./features/bible/components/BibleTranslations";
 
@@ -37,7 +39,6 @@ import { DialogProvider } from "./context/DialogContext";
 
 // Global styles
 import "./App.css";
-
 
 // ==========================================
 // 1. PROTECTED APPLICATION ROUTES
@@ -51,7 +52,6 @@ function ProtectedApp({ theme, setTheme, onLogout }) {
       onLogout={onLogout}
     >
       <Routes>
-
         {/* Default route */}
         <Route
           path="/"
@@ -69,7 +69,18 @@ function ProtectedApp({ theme, setTheme, onLogout }) {
         <Route path="/planning" element={<Planning />} />
         <Route path="/academics" element={<Academics />} />
         <Route path="/skills" element={<Skills />} />
-        <Route path="/finance" element={<Finance />} />
+
+        {/* Finance */}
+        <Route
+          path="/finance"
+          element={
+            <>
+              <Finance />
+              <FinancialTransactionForm />
+            </>
+          }
+        />
+
         <Route path="/spiritual" element={<Spiritual />} />
         <Route path="/health" element={<Health />} />
         <Route path="/reports" element={<Reports />} />
@@ -85,12 +96,10 @@ function ProtectedApp({ theme, setTheme, onLogout }) {
           path="*"
           element={<Navigate to="/dashboard" replace />}
         />
-
       </Routes>
     </DashboardLayout>
   );
 }
-
 
 // ==========================================
 // 2. LOGIN ROUTE
@@ -101,23 +110,19 @@ function LoginRoute({ onLogin }) {
   const location = useLocation();
 
   const handleLogin = () => {
-    // Update authentication state
     onLogin();
 
-    // Recover previously requested route
     const from = location.state?.from;
 
     const destination = from
       ? `${from.pathname || "/dashboard"}${from.search || ""}${from.hash || ""}`
       : "/dashboard";
 
-    // Navigate after successful login
     navigate(destination, { replace: true });
   };
 
   return <Login onLogin={handleLogin} />;
 }
-
 
 // ==========================================
 // 3. MAIN APPLICATION CONTENT
@@ -127,10 +132,7 @@ function AppContent() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // ------------------------------------------
-  // THEME MANAGEMENT
-  // ------------------------------------------
-
+  // Theme management
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem("lifeos-theme") || "light";
   });
@@ -139,54 +141,28 @@ function AppContent() {
     localStorage.setItem("lifeos-theme", theme);
   }, [theme]);
 
-
-  // ------------------------------------------
-  // AUTHENTICATION MANAGEMENT
-  // ------------------------------------------
-
+  // Authentication management
   const [isAuthenticated, setIsAuthenticated] = useState(() => {
     return sessionStorage.getItem("h2m_authenticated") === "true";
   });
 
-
-  // ------------------------------------------
-  // HANDLE SUCCESSFUL LOGIN
-  // ------------------------------------------
-
+  // Successful login
   const handleLogin = () => {
     sessionStorage.setItem("h2m_authenticated", "true");
-
     setIsAuthenticated(true);
   };
 
-
-  // ------------------------------------------
-  // HANDLE LOGOUT
-  // ------------------------------------------
-
+  // Logout
   const handleLogout = () => {
-    // Remove authentication session
     sessionStorage.removeItem("h2m_authenticated");
-
-    // Update React authentication state
     setIsAuthenticated(false);
-
-    // Redirect to login page
     navigate("/login", { replace: true });
   };
 
-
-  // ------------------------------------------
-  // ROUTING
-  // ------------------------------------------
-
+  // Application routing
   return (
     <Routes>
-
-      {/* =====================================
-          PUBLIC LOGIN ROUTE
-      ====================================== */}
-
+      {/* Public login route */}
       <Route
         path="/login"
         element={
@@ -198,24 +174,17 @@ function AppContent() {
         }
       />
 
-
-      {/* =====================================
-          PROTECTED APPLICATION ROUTES
-      ====================================== */}
-
+      {/* Protected application routes */}
       <Route
         path="/*"
         element={
           isAuthenticated ? (
-
             <ProtectedApp
               theme={theme}
               setTheme={setTheme}
               onLogout={handleLogout}
             />
-
           ) : (
-
             <Navigate
               to="/login"
               replace
@@ -227,15 +196,12 @@ function AppContent() {
                 },
               }}
             />
-
           )
         }
       />
-
     </Routes>
   );
 }
-
 
 // ==========================================
 // 4. ROOT APPLICATION COMPONENT

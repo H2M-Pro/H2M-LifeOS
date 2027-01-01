@@ -1,0 +1,641 @@
+
+/* =========================================
+   TRANSACTION SECTION
+========================================= */
+
+.transaction-section {
+  width: 100%;
+  padding: 24px 0;
+  color: var(--text-primary, #0f172a);
+}
+
+.transaction-card {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 32px;
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 18px;
+  box-shadow: 0 8px 35px rgba(15, 23, 42, 0.045);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.transaction-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 25px;
+}
+
+.transaction-heading-content {
+  flex: 1;
+}
+
+.transaction-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #2563eb;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.transaction-header h2 {
+  margin: 0 0 9px;
+  color: var(--text-primary, #0f172a);
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+
+.transaction-header p {
+  max-width: 580px;
+  margin: 0;
+  color: var(--text-secondary, #64748b);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.transaction-header-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 15px;
+}
+
+.transaction-header-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* =========================================
+   GOOGLE SHEETS STATUS
+========================================= */
+
+.google-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  margin-bottom: 28px;
+  padding: 0 14px;
+  color: var(--text-secondary, #64748b);
+  background: var(--surface-bg, #f8fafc);
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.google-status-indicator {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.google-status-indicator.connected {
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+}
+
+.google-status-indicator.disconnected {
+  background: #f59e0b;
+}
+
+.google-status-label {
+  margin-left: auto;
+  color: #16a34a;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+/* =========================================
+   FORM HEADING
+========================================= */
+
+.transaction-form-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.transaction-form-heading h3 {
+  margin: 0;
+  color: var(--text-primary, #0f172a);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.transaction-form-heading span {
+  color: var(--text-secondary, #94a3b8);
+  font-size: 11px;
+}
+
+/* =========================================
+   FORM GRID
+========================================= */
+
+.transaction-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px 22px;
+}
+
+.transaction-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.transaction-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.transaction-field label {
+  color: var(--text-primary, #334155);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.transaction-field label span {
+  color: #ef4444;
+}
+
+/* =========================================
+   INPUTS AND SELECTS
+========================================= */
+
+.transaction-field input,
+.transaction-field select {
+  width: 100%;
+  min-width: 0;
+  height: 47px;
+  padding: 0 14px;
+  color: var(--text-primary, #0f172a);
+  background: var(--input-bg, #ffffff);
+  border: 1px solid var(--border-color, #dbe1e8);
+  border-radius: 9px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.transaction-field input:hover,
+.transaction-field select:hover {
+  border-color: #94a3b8;
+}
+
+.transaction-field input:focus,
+.transaction-field select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.11);
+}
+
+.transaction-field input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.transaction-field select {
+  cursor: pointer;
+}
+
+.transaction-field select option {
+  color: #0f172a;
+  background: #ffffff;
+}
+
+/* Calendar */
+
+.transaction-field input[type="date"] {
+  cursor: pointer;
+  color-scheme: light;
+}
+
+.transaction-field input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.65;
+}
+
+/* =========================================
+   AMOUNT INPUT
+========================================= */
+
+.amount-input-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 47px;
+  overflow: hidden;
+  background: var(--input-bg, #ffffff);
+  border: 1px solid var(--border-color, #dbe1e8);
+  border-radius: 9px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.amount-input-wrapper:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.11);
+}
+
+.currency-prefix {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  padding: 0 14px;
+  color: var(--text-secondary, #64748b);
+  background: var(--surface-bg, #f8fafc);
+  border-right: 1px solid var(--border-color, #e5e7eb);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.amount-input-wrapper input {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0 14px;
+  color: var(--text-primary, #0f172a);
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.amount-input-wrapper input:focus {
+  border: none;
+  box-shadow: none;
+}
+
+/* =========================================
+   TRANSFER INFORMATION
+========================================= */
+
+.transfer-information {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-top: 24px;
+  padding: 15px 17px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-left: 3px solid #2563eb;
+  border-radius: 9px;
+}
+
+.transfer-information-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  color: #2563eb;
+  background: #dbeafe;
+  border-radius: 9px;
+}
+
+.transfer-information-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.transfer-information strong {
+  display: block;
+  margin: 1px 0 5px;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.transfer-information p {
+  margin: 0;
+  color: #475569;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   SUCCESS AND ERROR ALERTS
+========================================= */
+
+.transaction-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 22px;
+  padding: 13px 15px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.transaction-alert p {
+  margin: 0;
+}
+
+.alert-icon {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.success-alert {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.success-alert .alert-icon {
+  color: #ffffff;
+  background: #16a34a;
+}
+
+.error-alert {
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.error-alert .alert-icon {
+  color: #ffffff;
+  background: #dc2626;
+}
+
+/* =========================================
+   FORM FOOTER
+========================================= */
+
+.transaction-form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+  margin-top: 30px;
+  padding-top: 23px;
+  border-top: 1px solid var(--border-color, #e5e7eb);
+}
+
+.transaction-footer-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 420px;
+}
+
+.footer-note-icon {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: var(--text-secondary, #64748b);
+  border: 1px solid var(--border-color, #cbd5e1);
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.transaction-footer-note p {
+  margin: 0;
+  color: var(--text-secondary, #64748b);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.transaction-submit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 190px;
+  min-height: 46px;
+  padding: 0 20px;
+  color: #ffffff;
+  background: #2563eb;
+  border: 1px solid #2563eb;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.transaction-submit-button svg {
+  width: 17px;
+  height: 17px;
+}
+
+.transaction-submit-button:hover:not(:disabled) {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.2);
+  transform: translateY(-1px);
+}
+
+.transaction-submit-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.transaction-submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Loading spinner */
+
+.button-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: transaction-spin 0.7s linear infinite;
+}
+
+@keyframes transaction-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+.dark .transaction-card,
+[data-theme="dark"] .transaction-card {
+  background: var(--card-bg, #111827);
+  border-color: var(--border-color, #263244);
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.15);
+}
+
+.dark .transaction-header-icon,
+[data-theme="dark"] .transaction-header-icon {
+  color: #60a5fa;
+  background: rgba(37, 99, 235, 0.15);
+  border-color: rgba(96, 165, 250, 0.15);
+}
+
+.dark .transfer-information,
+[data-theme="dark"] .transfer-information {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: rgba(96, 165, 250, 0.2);
+  border-left-color: #3b82f6;
+}
+
+.dark .transfer-information strong,
+[data-theme="dark"] .transfer-information strong {
+  color: #93c5fd;
+}
+
+.dark .transfer-information p,
+[data-theme="dark"] .transfer-information p {
+  color: #cbd5e1;
+}
+
+.dark .transaction-field input[type="date"],
+[data-theme="dark"] .transaction-field input[type="date"] {
+  color-scheme: dark;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  .transaction-section {
+    padding: 18px 0;
+  }
+
+  .transaction-card {
+    padding: 25px 20px;
+  }
+
+  .transaction-form-grid {
+    gap: 20px 16px;
+  }
+
+  .transaction-header h2 {
+    font-size: 22px;
+  }
+
+  .transaction-form-footer {
+    align-items: stretch;
+  }
+
+  .transaction-submit-button {
+    min-width: 170px;
+  }
+}
+
+@media (max-width: 600px) {
+  .transaction-card {
+    padding: 22px 16px;
+    border-radius: 14px;
+  }
+
+  .transaction-header {
+    gap: 12px;
+  }
+
+  .transaction-header h2 {
+    font-size: 20px;
+  }
+
+  .transaction-header p {
+    font-size: 12px;
+  }
+
+  .transaction-header-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+  }
+
+  .transaction-form-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .transaction-form-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .transaction-field.full-width {
+    grid-column: auto;
+  }
+
+  .transaction-form-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .transaction-submit-button {
+    width: 100%;
+  }
+
+  .google-status {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .transaction-card {
+    padding: 19px 13px;
+  }
+
+  .transaction-header-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .transaction-header h2 {
+    font-size: 18px;
+  }
+
+  .transaction-field input,
+  .transaction-field select {
+    font-size: 12px;
+  }
+}
