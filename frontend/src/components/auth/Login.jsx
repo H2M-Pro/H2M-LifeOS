@@ -6,7 +6,7 @@ import "./Login.css";
 // H2M LIFE OS - AUTHENTICATION CONFIGURATION
 // ==========================================
 
-const secretkey = "1234";
+const secretkey = "1234.";
 
 // ==========================================
 // LOGIN COMPONENT
