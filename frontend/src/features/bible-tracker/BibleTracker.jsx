@@ -1,4 +1,3 @@
-
 import { Fragment, useEffect, useMemo, useState } from "react";
 
 import { initializeGoogleAuth } from "../../services/googleAuthService";
@@ -11,6 +10,7 @@ import {
   getDailyReadingPlan,
   markChaptersAsRead,
   testBibleSheetsConnection,
+  updateBibleChapterNotes,
 } from "../../services/bibleSheetsService";
 
 import "./BibleTracker.css";
@@ -81,6 +81,9 @@ function BibleTracker() {
   const [selectedBook, setSelectedBook] = useState("");
   const [activeChapter, setActiveChapter] = useState(null);
   const [chapterNotes, setChapterNotes] = useState("");
+  const [isEditingNotes, setIsEditingNotes] = useState(false);
+  const [showConfirmation, setShowConfirmation] = useState(false);
+  const [confirmationAction, setConfirmationAction] = useState(null);
 
   // BOOK SEARCH AND FILTERS
   const [bookSearch, setBookSearch] = useState("");
@@ -365,8 +368,18 @@ function BibleTracker() {
   // ==========================================
 
   function handleChapterOpen(chapterNumber) {
+    const existingRecord = readingLog
+      .filter(
+        (record) =>
+          record.book === selectedBook &&
+          record.chapter === Number(chapterNumber) &&
+          record.completed
+      )
+      .sort((a, b) => b.rowNumber - a.rowNumber)[0];
+
     setActiveChapter(chapterNumber);
-    setChapterNotes("");
+    setChapterNotes(existingRecord?.notes || "");
+    setIsEditingNotes(false);
     setError("");
     setMessage("");
   }
@@ -380,17 +393,12 @@ function BibleTracker() {
 
     setActiveChapter(null);
     setChapterNotes("");
+    setIsEditingNotes(false);
+    setShowConfirmation(false);
+    setConfirmationAction(null);
     setError("");
   }
-<button
-  type="button"
-  className="bible-chapter-close"
-  onClick={handleCloseChapter}
-  disabled={saving}
-  aria-label="Close chapter details"
->
-  ×
-</button>
+
   // ==========================================
   // REFRESH RECORDS AFTER SAVING
   // ==========================================
@@ -415,10 +423,10 @@ function BibleTracker() {
   }
 
   // ==========================================
-  // MARK ONE CHAPTER AS READ
+  // REQUEST MARK-AS-READ CONFIRMATION
   // ==========================================
 
-  async function handleMarkChapterAsRead() {
+  function handleMarkChapterAsRead() {
     setError("");
     setMessage("");
 
@@ -427,13 +435,8 @@ function BibleTracker() {
       return;
     }
 
-    if (!selectedBook || activeChapter === null) {
-      setError("Please select a Bible chapter.");
-      return;
-    }
-
-    if (!activeChapterRecord) {
-      setError("The selected chapter could not be found.");
+    if (!selectedBook || activeChapter === null || !activeChapterRecord) {
+      setError("Please select a valid Bible chapter.");
       return;
     }
 
@@ -442,27 +445,76 @@ function BibleTracker() {
       return;
     }
 
+    setConfirmationAction("mark-read");
+    setShowConfirmation(true);
+  }
+
+  function handleEditNotes() {
+    if (!activeChapterRecord?.completed) return;
+
+    setIsEditingNotes(true);
+    setError("");
+    setMessage("");
+  }
+
+  function handleSaveEditedNotes() {
+    if (!isEditingNotes) return;
+
+    setConfirmationAction("edit-notes");
+    setShowConfirmation(true);
+  }
+
+  function cancelConfirmation() {
+    if (saving) return;
+
+    setShowConfirmation(false);
+    setConfirmationAction(null);
+  }
+
+  async function executeConfirmedAction() {
+    if (!confirmationAction || saving) return;
+
+    const action = confirmationAction;
+
+    setShowConfirmation(false);
+    setConfirmationAction(null);
     setSaving(true);
+    setError("");
+    setMessage("");
 
     try {
-      const result = await markChaptersAsRead({
-        book: selectedBook,
-        chapters: [activeChapter],
-        notes: chapterNotes.trim(),
-      });
+      if (action === "mark-read") {
+        const result = await markChaptersAsRead({
+          book: selectedBook,
+          chapters: [activeChapter],
+          notes: chapterNotes.trim(),
+        });
 
-      await refreshBibleRecords();
+        await refreshBibleRecords();
 
-      setMessage(
-        result.message ||
-          `${selectedBook} Chapter ${activeChapter} marked as read successfully.`
-      );
+        setMessage(
+          result.message ||
+            `${selectedBook} Chapter ${activeChapter} marked as read.`
+        );
 
-      setActiveChapter(null);
-      setChapterNotes("");
+        setActiveChapter(null);
+        setChapterNotes("");
+        setIsEditingNotes(false);
+      } else if (action === "edit-notes") {
+        const result = await updateBibleChapterNotes({
+          book: selectedBook,
+          chapter: activeChapter,
+          notes: chapterNotes.trim(),
+        });
+
+        await refreshBibleRecords();
+
+        setMessage(result.message);
+        setIsEditingNotes(false);
+      }
     } catch (err) {
       setError(
-        err.message || "Unable to mark this chapter as read."
+        err.message || "Unable to complete the requested action."
       );
     } finally {
       setSaving(false);
@@ -487,6 +539,15 @@ function BibleTracker() {
 
     const isCompleted = activeChapterRecord.completed;
 
+    const existingRecord = readingLog
+      .filter(
+        (record) =>
+          record.book === selectedBook &&
+          record.chapter === Number(activeChapter) &&
+          record.completed
+      )
+      .sort((a, b) => b.rowNumber - a.rowNumber)[0];
+
     return (
       <section
         className="bible-chapter-details"
@@ -503,7 +564,7 @@ function BibleTracker() {
             </h3>
 
             <p>
-              Record your personal reading progress for this chapter.
+              Record and manage what you learn from this chapter.
             </p>
           </div>
 
@@ -518,66 +579,113 @@ function BibleTracker() {
           </button>
         </div>
 
-        {isCompleted ? (
+        <div className="bible-chapter-reading-info">
+          <div>
+            <span>BOOK</span>
+            <strong>{selectedBook}</strong>
+          </div>
+
+          <div>
+            <span>CHAPTER</span>
+            <strong>{activeChapter}</strong>
+          </div>
+
+          <div>
+            <span>STATUS</span>
+
+            <strong
+              className={
+                isCompleted
+                  ? "bible-chapter-status-completed"
+                  : "bible-chapter-status-pending"
+              }
+            >
+              {isCompleted ? "Completed" : "Not completed"}
+            </strong>
+          </div>
+        </div>
+
+        {isCompleted && !isEditingNotes && (
           <div className="bible-chapter-completed-message">
-            <span className="bible-chapter-completed-icon">
-              ✓
-            </span>
+            <span className="bible-chapter-completed-icon">✓</span>
 
             <div>
               <strong>Chapter already completed</strong>
 
               <p>
-                You have already recorded {selectedBook} Chapter{" "}
-                {activeChapter}. It will not be counted again.
+                You can review or edit your previously saved learning notes
+                below.
               </p>
             </div>
           </div>
-        ) : (
-          <>
-            <div className="bible-chapter-reading-info">
-              <div>
-                <span>BOOK</span>
-                <strong>{selectedBook}</strong>
+        )}
+
+        <div className="bible-chapter-notes">
+          <label htmlFor="bible-single-chapter-notes">
+            What Did You Learn From This Chapter?
+            <span>
+              {isCompleted ? "Saved reading notes" : "Optional"}
+            </span>
+          </label>
+
+          <textarea
+            id="bible-single-chapter-notes"
+            rows="6"
+            maxLength={2000}
+            value={chapterNotes}
+            onChange={(event) =>
+              setChapterNotes(event.target.value)
+            }
+            placeholder={`Write what you learned from ${selectedBook} Chapter ${activeChapter}...`}
+            disabled={saving || (isCompleted && !isEditingNotes)}
+          />
+
+          <span className="bible-character-count">
+            {chapterNotes.length}/2000 characters
+          </span>
+        </div>
+
+        <div className="bible-chapter-action-footer">
+          {isCompleted ? (
+            isEditingNotes ? (
+              <div className="bible-note-actions">
+                <button
+                  type="button"
+                  className="bible-cancel-edit-button"
+                  disabled={saving}
+                  onClick={() => {
+                    setChapterNotes(existingRecord?.notes || "");
+                    setIsEditingNotes(false);
+                  }}
+                >
+                  Cancel Editing
+                </button>
+
+                <button
+                  type="button"
+                  className="bible-complete-button"
+                  onClick={handleSaveEditedNotes}
+                  disabled={saving}
+                >
+                  {saving ? "Saving..." : "Save Edited Notes"}
+                </button>
               </div>
+            ) : (
+              <div className="bible-note-actions">
+                <span>Your reading completion is preserved.</span>
 
-              <div>
-                <span>CHAPTER</span>
-                <strong>{activeChapter}</strong>
+                <button
+                  type="button"
+                  className="bible-edit-notes-button"
+                  onClick={handleEditNotes}
+                >
+                  <span aria-hidden="true">✎</span>
+                  Edit My Notes
+                </button>
               </div>
-
-              <div>
-                <span>STATUS</span>
-                <strong className="bible-chapter-status-pending">
-                  Not completed
-                </strong>
-              </div>
-            </div>
-
-            <div className="bible-chapter-notes">
-              <label htmlFor="bible-single-chapter-notes">
-                Personal Reading Notes
-                <span>Optional</span>
-              </label>
-
-              <textarea
-                id="bible-single-chapter-notes"
-                rows="4"
-                maxLength={2000}
-                value={chapterNotes}
-                onChange={(event) =>
-                  setChapterNotes(event.target.value)
-                }
-                placeholder={`What did you learn from ${selectedBook} Chapter ${activeChapter}?`}
-                disabled={saving}
-              />
-
-              <span className="bible-character-count">
-                {chapterNotes.length}/2000 characters
-              </span>
-            </div>
-
-            <div className="bible-chapter-action-footer">
+            )
+          ) : (
+            <>
               <p>
                 Only mark this chapter as read after you have completed
                 reading it.
@@ -589,21 +697,12 @@ function BibleTracker() {
                 onClick={handleMarkChapterAsRead}
                 disabled={saving || !connected}
               >
-                {saving ? (
-                  <>
-                    <span className="bible-spinner" />
-                    Saving Chapter...
-                  </>
-                ) : (
-                  <>
-                    <span>✓</span>
-                    Mark Chapter {activeChapter} as Read
-                  </>
-                )}
+                <span>✓</span>
+                Mark Chapter {activeChapter} as Read
               </button>
-            </div>
-          </>
-        )}
+            </>
+          )}
+        </div>
       </section>
     );
   }
@@ -1177,8 +1276,6 @@ function BibleTracker() {
 
             {readingOpen && (
               <div className="bible-reading-form">
-                {/* SEARCHABLE BIBLE BOOK SELECTOR */}
-
                 <div className="bible-form-group">
                   <label htmlFor="bible-book-search">
                     Find a Bible Book
@@ -1217,8 +1314,6 @@ function BibleTracker() {
                         </button>
                       )}
                     </div>
-
-                    {/* TESTAMENT FILTERS */}
 
                     <div
                       className="bible-testament-filters"
@@ -1264,8 +1359,6 @@ function BibleTracker() {
                         <span>{newTestamentBooks.length}</span>
                       </button>
                     </div>
-
-                    {/* BIBLE BOOK RESULTS */}
 
                     <div className="bible-book-results">
                       {renderTestamentBooks(
@@ -1553,6 +1646,71 @@ function BibleTracker() {
             )}
           </section>
         </>
+      )}
+
+      {/* CONFIRMATION DIALOGUE */}
+
+      {showConfirmation && (
+        <div
+          className="bible-confirmation-overlay"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              cancelConfirmation();
+            }
+          }}
+        >
+          <div
+            className="bible-confirmation-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="bible-confirmation-title"
+            aria-describedby="bible-confirmation-description"
+          >
+            <div className="bible-confirmation-icon">
+              {confirmationAction === "mark-read" ? "✓" : "✎"}
+            </div>
+
+            <span className="bible-section-eyebrow">
+              PLEASE CONFIRM
+            </span>
+
+            <h3 id="bible-confirmation-title">
+              {confirmationAction === "mark-read"
+                ? "Mark Chapter as Read?"
+                : "Save Changes to Your Notes?"}
+            </h3>
+
+            <p id="bible-confirmation-description">
+              {confirmationAction === "mark-read"
+                ? `Are you sure you want to mark ${selectedBook} Chapter ${activeChapter} as read? This will update your reading progress and reading history.`
+                : `Are you sure you want to save your edited notes for ${selectedBook} Chapter ${activeChapter}? Your completion record will remain unchanged.`}
+            </p>
+
+            <div className="bible-confirmation-actions">
+              <button
+                type="button"
+                className="bible-confirmation-cancel"
+                onClick={cancelConfirmation}
+                disabled={saving}
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                className="bible-confirmation-confirm"
+                onClick={executeConfirmedAction}
+                disabled={saving}
+              >
+                {saving
+                  ? "Processing..."
+                  : confirmationAction === "mark-read"
+                    ? "Yes, Mark as Read"
+                    : "Yes, Save Changes"}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* FOOTER */}

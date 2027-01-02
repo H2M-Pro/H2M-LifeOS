@@ -1,4 +1,3 @@
-
 import { getGoogleAccessToken } from "./googleAuthService";
 
 import {
@@ -131,7 +130,6 @@ function normalizeSheetDate(value) {
     return "";
   }
 
-  // Google Sheets serial date.
   if (
     typeof value === "number" ||
     /^\d+(\.\d+)?$/.test(String(value).trim())
@@ -154,12 +152,10 @@ function normalizeSheetDate(value) {
 
   const text = String(value).trim();
 
-  // ISO date.
   if (/^\d{4}-\d{2}-\d{2}/.test(text)) {
     return text.slice(0, 10);
   }
 
-  // D/M/YYYY or DD/MM/YYYY.
   const localDateMatch = text.match(
     /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/
   );
@@ -279,51 +275,7 @@ export async function getBibleBooks() {
 }
 
 // ==========================================
-// 8. GET SUV CHAPTER VERSE COUNTS
-// ==========================================
-
-/*
-  BIBLE LIBRARY structure:
-
-  Column D: BOOK
-  Column E: CHAPTER
-  Column F: TOTAL VERSES
-
-  Rows 4–1192 contain the 1,189 chapter records.
-
-  Counts must be accurate Swahili Union Version (SUV)
-  chapter verse totals.
-*/
-
-export async function getBibleChapterVerseCounts() {
-  const rows = await readWorksheet(
-    BIBLE_SHEETS.BIBLE_LIBRARY,
-    "D4:F1192"
-  );
-
-  const counts = {};
-
-  rows.forEach((row) => {
-    const book = String(row[0] || "").trim();
-    const chapter = Number(row[1]);
-    const totalVerses = Number(row[2]);
-
-    if (
-      book &&
-      Number.isInteger(chapter) &&
-      chapter > 0 &&
-      Number.isInteger(totalVerses) &&
-      totalVerses > 0
-    ) {
-      counts[`${book}|${chapter}`] = totalVerses;
-    }
-  });
-
-  return counts;
-}
-
-// ==========================================
-// 9. GET CHAPTER TRACKER
+// 8. GET CHAPTER TRACKER
 // ==========================================
 
 export async function getBibleChapterTracker() {
@@ -351,7 +303,7 @@ export async function getBibleChapterTracker() {
 }
 
 // ==========================================
-// 10. GET READING HISTORY
+// 9. GET READING HISTORY
 // ==========================================
 
 export async function getBibleReadingLog() {
@@ -380,7 +332,7 @@ export async function getBibleReadingLog() {
 }
 
 // ==========================================
-// 11. GET DAILY READING PLAN
+// 10. GET DAILY READING PLAN
 // ==========================================
 
 export async function getDailyReadingPlan() {
@@ -414,7 +366,7 @@ export async function getDailyReadingPlan() {
 }
 
 // ==========================================
-// 12. GET READING STATISTICS
+// 11. GET READING STATISTICS
 // ==========================================
 
 export async function getBibleReadingStatistics() {
@@ -423,13 +375,11 @@ export async function getBibleReadingStatistics() {
     getBibleChapterTracker(),
   ]);
 
-  // Calculate the total from the Bible book library.
   const libraryTotal = books.reduce(
     (total, book) => total + book.totalChapters,
     0
   );
 
-  // Count each completed book/chapter only once.
   const completedKeys = new Set(
     tracker
       .filter((item) => item.completed)
@@ -458,11 +408,10 @@ export async function getBibleReadingStatistics() {
 }
 
 // ==========================================
-// 13. FIND NEXT READING LOG ROW
+// 12. FIND NEXT READING LOG ROW
 // ==========================================
 
 function getNextReadingLogRow(rows) {
-  // Row 1 is reserved for headings.
   let lastPopulatedRow = 1;
 
   for (let index = 1; index < rows.length; index += 1) {
@@ -476,7 +425,6 @@ function getNextReadingLogRow(rows) {
     );
 
     if (hasData) {
-      // Array index 1 represents spreadsheet row 2.
       lastPopulatedRow = index + 1;
     }
   }
@@ -485,7 +433,7 @@ function getNextReadingLogRow(rows) {
 }
 
 // ==========================================
-// 14. SAVE MULTIPLE COMPLETED CHAPTERS
+// 13. SAVE MULTIPLE COMPLETED CHAPTERS
 // ==========================================
 
 export async function markChaptersAsRead({
@@ -499,10 +447,6 @@ export async function markChaptersAsRead({
   const selectedChapters = [
     ...new Set((chapters || []).map(Number)),
   ].sort((a, b) => a - b);
-
-  // ----------------------------------------
-  // A. VALIDATE INPUT
-  // ----------------------------------------
 
   if (!selectedBook) {
     throw new Error("Please select a Bible book.");
@@ -530,21 +474,15 @@ export async function markChaptersAsRead({
     );
   }
 
-  // ----------------------------------------
-  // B. LOAD CURRENT SPREADSHEET RECORDS
-  // ----------------------------------------
-
   const [
     books,
     tracker,
     readingLogRows,
-    verseCounts,
     dailyPlanRows,
   ] = await Promise.all([
     getBibleBooks(),
     getBibleChapterTracker(),
     readWorksheet(BIBLE_SHEETS.READING_LOG, "A1:F"),
-    getBibleChapterVerseCounts(),
     readWorksheet(
       BIBLE_SHEETS.DAILY_PLAN,
       "A1:G366",
@@ -553,10 +491,6 @@ export async function markChaptersAsRead({
       }
     ),
   ]);
-
-  // ----------------------------------------
-  // C. VALIDATE SELECTED BOOK
-  // ----------------------------------------
 
   const selectedBookData = books.find(
     (item) => item.name === selectedBook
@@ -568,10 +502,6 @@ export async function markChaptersAsRead({
     );
   }
 
-  // ----------------------------------------
-  // D. VALIDATE CHAPTER NUMBERS
-  // ----------------------------------------
-
   for (const chapter of selectedChapters) {
     if (chapter > selectedBookData.totalChapters) {
       throw new Error(
@@ -579,10 +509,6 @@ export async function markChaptersAsRead({
       );
     }
   }
-
-  // ----------------------------------------
-  // E. VALIDATE TRACKER RECORDS AND COUNTS
-  // ----------------------------------------
 
   const recordsToSave = selectedChapters.map((chapter) => {
     const matchingRecords = tracker.filter(
@@ -611,27 +537,8 @@ export async function markChaptersAsRead({
       );
     }
 
-    const verseCount =
-      verseCounts[`${selectedBook}|${chapter}`];
-
-    if (
-      !Number.isInteger(verseCount) ||
-      verseCount < 1
-    ) {
-      throw new Error(
-        `The SUV verse count for ${selectedBook} chapter ${chapter} is missing. Add its accurate total to BIBLE LIBRARY column F before saving.`
-      );
-    }
-
-    return {
-      ...record,
-      verseCount,
-    };
+    return record;
   });
-
-  // ----------------------------------------
-  // F. PREVENT DUPLICATE SAME-DAY LOG ENTRIES
-  // ----------------------------------------
 
   const readingDate = getLocalReadingDate();
 
@@ -658,10 +565,6 @@ export async function markChaptersAsRead({
       );
     }
   }
-
-  // ----------------------------------------
-  // G. VALIDATE DAILY PLAN MATCHES
-  // ----------------------------------------
 
   const dailyPlanUpdates = [];
 
@@ -700,22 +603,13 @@ export async function markChaptersAsRead({
 
       dailyPlanUpdates.push({
         rowNumber: matchingPlanRows[0].rowNumber,
-        verseCount: record.verseCount,
       });
     }
   });
 
-  // ----------------------------------------
-  // H. PREPARE LOG ROWS AND API REQUEST
-  // ----------------------------------------
-
   const nextLogRow = getNextReadingLogRow(readingLogRows);
   const headers = await getAuthorizedHeaders();
   const data = [];
-
-  // ----------------------------------------
-  // I. UPDATE CHAPTER TRACKER
-  // ----------------------------------------
 
   recordsToSave.forEach((record) => {
     data.push({
@@ -726,14 +620,10 @@ export async function markChaptersAsRead({
       values: [[
         true,
         readingDate,
-        record.verseCount,
+        "",
       ]],
     });
   });
-
-  // ----------------------------------------
-  // J. APPEND READING LOG
-  // ----------------------------------------
 
   recordsToSave.forEach((record, index) => {
     const rowNumber = nextLogRow + index;
@@ -747,16 +637,12 @@ export async function markChaptersAsRead({
         readingDate,
         selectedBook,
         record.chapter,
-        record.verseCount,
+        "",
         true,
         selectedNotes,
       ]],
     });
   });
-
-  // ----------------------------------------
-  // K. UPDATE MATCHING DAILY PLAN ROWS
-  // ----------------------------------------
 
   dailyPlanUpdates.forEach((update) => {
     data.push({
@@ -765,16 +651,12 @@ export async function markChaptersAsRead({
         `E${update.rowNumber}:G${update.rowNumber}`
       ),
       values: [[
-        update.verseCount,
+        "",
         true,
         selectedNotes,
       ]],
     });
   });
-
-  // ----------------------------------------
-  // L. SAVE ALL CHANGES IN ONE REQUEST
-  // ----------------------------------------
 
   const expectedUpdatedCells =
     recordsToSave.length * 3 +
@@ -798,7 +680,6 @@ export async function markChaptersAsRead({
     "Unable to save your Bible reading."
   );
 
-  // Check that Google reports the expected number of cells.
   if (
     typeof result.totalUpdatedCells === "number" &&
     result.totalUpdatedCells !== expectedUpdatedCells
@@ -808,15 +689,6 @@ export async function markChaptersAsRead({
     );
   }
 
-  // ----------------------------------------
-  // M. RETURN SAVE RESULT
-  // ----------------------------------------
-
-  const totalVerses = recordsToSave.reduce(
-    (total, record) => total + record.verseCount,
-    0
-  );
-
   return {
     success: true,
     message:
@@ -824,7 +696,6 @@ export async function markChaptersAsRead({
     book: selectedBook,
     chapters: selectedChapters,
     totalChapters: recordsToSave.length,
-    totalVerses,
     date: readingDate,
     dailyPlanUpdates: dailyPlanUpdates.length,
     updatedCells: result.totalUpdatedCells ?? expectedUpdatedCells,
@@ -832,7 +703,7 @@ export async function markChaptersAsRead({
 }
 
 // ==========================================
-// 15. SINGLE-CHAPTER COMPATIBILITY
+// 14. SINGLE-CHAPTER COMPATIBILITY
 // ==========================================
 
 export async function markChapterAsRead({
@@ -841,15 +712,127 @@ export async function markChapterAsRead({
   versesRead,
   notes = "",
 }) {
-  /*
-    The SUV verse count in BIBLE LIBRARY is authoritative.
-    versesRead is retained for compatibility with older
-    callers but is not used to override that count.
-  */
+  // versesRead remains accepted for compatibility with older callers.
+  // Chapter completion is tracked without requiring verse-count data.
 
   return markChaptersAsRead({
     book,
     chapters: [chapter],
     notes,
   });
+}
+
+// ==========================================
+// 15. UPDATE SAVED CHAPTER NOTES
+// ==========================================
+
+export async function updateBibleChapterNotes({
+  book,
+  chapter,
+  notes = "",
+}) {
+  const selectedBook = String(book || "").trim();
+  const selectedChapter = Number(chapter);
+  const selectedNotes = String(notes || "").trim();
+
+  if (
+    !selectedBook ||
+    !Number.isInteger(selectedChapter) ||
+    selectedChapter < 1
+  ) {
+    throw new Error("Please provide a valid Bible book and chapter.");
+  }
+
+  if (selectedNotes.length > MAX_READING_NOTES_LENGTH) {
+    throw new Error(
+      `Reading notes cannot exceed ${MAX_READING_NOTES_LENGTH.toLocaleString()} characters.`
+    );
+  }
+
+  const [tracker, readingLog, dailyPlan] = await Promise.all([
+    getBibleChapterTracker(),
+    getBibleReadingLog(),
+    getDailyReadingPlan(),
+  ]);
+
+  const trackerRecord = tracker.find(
+    (item) =>
+      item.book === selectedBook &&
+      item.chapter === selectedChapter
+  );
+
+  if (!trackerRecord || !trackerRecord.completed) {
+    throw new Error("This chapter is not marked as completed.");
+  }
+
+  const matchingLogRecords = readingLog
+    .filter(
+      (item) =>
+        item.book === selectedBook &&
+        item.chapter === selectedChapter &&
+        item.completed
+    )
+    .sort((a, b) => b.rowNumber - a.rowNumber);
+
+  const latestLogRecord = matchingLogRecords[0];
+
+  if (!latestLogRecord) {
+    throw new Error(
+      "The completed chapter was not found in READING LOG."
+    );
+  }
+
+  const data = [
+    {
+      range: worksheetA1Range(
+        BIBLE_SHEETS.READING_LOG,
+        `F${latestLogRecord.rowNumber}`
+      ),
+      values: [[selectedNotes]],
+    },
+  ];
+
+  const matchingPlanRecords = dailyPlan.filter(
+    (item) =>
+      item.date === latestLogRecord.date &&
+      item.book === selectedBook &&
+      item.chapter === selectedChapter
+  );
+
+  matchingPlanRecords.forEach((item) => {
+    data.push({
+      range: worksheetA1Range(
+        BIBLE_SHEETS.DAILY_PLAN,
+        `G${item.rowNumber}`
+      ),
+      values: [[selectedNotes]],
+    });
+  });
+
+  const headers = await getAuthorizedHeaders();
+
+  const response = await fetch(
+    `${GOOGLE_SHEETS_API}/${BIBLE_SPREADSHEET_ID}/values:batchUpdate`,
+    {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        valueInputOption: "USER_ENTERED",
+        data,
+      }),
+    }
+  );
+
+  await handleResponse(
+    response,
+    "Unable to update your chapter notes."
+  );
+
+  return {
+    success: true,
+    book: selectedBook,
+    chapter: selectedChapter,
+    message:
+      `${selectedBook} Chapter ${selectedChapter} notes updated successfully.`,
+  };
 }

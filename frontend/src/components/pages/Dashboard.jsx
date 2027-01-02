@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import TypewriterText from "../common/TypewriterText";
 import { Link } from "react-router-dom";
-
 // Calculate the remaining time until 1 January 2028.
 function getTimeRemaining() {
   const now = new Date();
@@ -112,28 +111,30 @@ function Dashboard() {
       <section className="dashboard-welcome">
 
         {/* WELCOME MESSAGE */}
-        <div className="welcome-message">
+       <div className="welcome-message">
 
-          <span className="section-eyebrow">
-            MY JOURNEY 2027
-          </span>
+  <span className="section-eyebrow">
+    MY JOURNEY 2027
+  </span>
 
-          <h2>
-            Welcome{" "}
-            <TypewriterText
-              text="Humphrey H"
-              speed={150}
-              pause={2500}
-            />
-          </h2>
+  <h2 className="welcome-title">
+    Welcome,
+  </h2>
 
-          <p>
-            Rooted in God. Disciplined in Growth.
-            Established for Impact.
-          </p>
+  <div className="welcome-name">
+    <TypewriterText
+      text="Humphrey Heavenlight"
+      speed={150}
+      pause={2500}
+    />
+  </div>
 
-        </div>
+  <p>
+    Rooted in God. Disciplined in Growth.
+    Established for Impact.
+  </p>
 
+</div>
         {/* =================================
             YEAR AND COUNTDOWN CONTAINER
         ================================== */}

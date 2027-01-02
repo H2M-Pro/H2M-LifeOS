@@ -2465,3 +2465,226 @@
     width: 100%;
   }
 }
+/* ==========================================
+   CHAPTER STATUS
+========================================== */
+
+.bible-chapter-status-completed {
+  color: #16a34a;
+}
+
+/* ==========================================
+   EDIT NOTES ACTIONS
+========================================== */
+
+.bible-note-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.bible-note-actions > span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.bible-edit-notes-button,
+.bible-cancel-edit-button {
+  min-height: 42px;
+  padding: 0 17px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bible-edit-notes-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #ffffff;
+  background: #2563eb;
+  border: 1px solid #2563eb;
+}
+
+.bible-edit-notes-button:hover {
+  background: #1d4ed8;
+}
+
+.bible-cancel-edit-button {
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+.bible-cancel-edit-button:hover {
+  background: #e2e8f0;
+}
+
+/* ==========================================
+   CONFIRMATION DIALOGUE
+========================================== */
+
+.bible-confirmation-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: bibleOverlayFade 0.2s ease;
+}
+
+.bible-confirmation-dialog {
+  width: 100%;
+  max-width: 430px;
+  padding: 30px;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 25px 70px rgba(15, 23, 42, 0.2);
+  animation: bibleDialogAppear 0.25s ease;
+}
+
+.bible-confirmation-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  color: #2563eb;
+  background: #eff6ff;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.bible-confirmation-dialog .bible-section-eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.bible-confirmation-dialog h3 {
+  margin: 0 0 12px;
+  color: #0f172a;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.bible-confirmation-dialog > p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.bible-confirmation-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 27px;
+}
+
+.bible-confirmation-actions button {
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bible-confirmation-cancel {
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+.bible-confirmation-cancel:hover {
+  background: #e2e8f0;
+}
+
+.bible-confirmation-confirm {
+  color: #ffffff;
+  background: #2563eb;
+  border: 1px solid #2563eb;
+}
+
+.bible-confirmation-confirm:hover {
+  background: #1d4ed8;
+}
+
+.bible-confirmation-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes bibleOverlayFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bibleDialogAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 480px) {
+  .bible-confirmation-dialog {
+    padding: 23px 19px;
+  }
+
+  .bible-confirmation-actions {
+    flex-direction: column-reverse;
+  }
+
+  .bible-confirmation-actions button {
+    width: 100%;
+  }
+
+  .bible-note-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .bible-note-actions button {
+    width: 100%;
+  }
+}
