@@ -10,6 +10,9 @@ target/
 
 # Environment variables and secrets
 .env
+
+# Environment variables
+.env
 .env.*
 !.env.example
 
