@@ -28,11 +28,12 @@ import Spiritual from "./components/sections/spiritual/Spiritual";
 import Health from "./components/sections/health/Health";
 import Reports from "./components/sections/reports/Reports";
 
-// Financial transaction feature
+// Financial feature
 import FinancialTransactionForm from "./features/financial/FinancialTransactionForm";
 
-// Bible feature
+// Bible features
 import BibleTranslations from "./features/bible/components/BibleTranslations";
+import BibleTracker from "./features/bible-tracker/BibleTracker";
 
 // Context
 import { DialogProvider } from "./context/DialogContext";
@@ -81,14 +82,21 @@ function ProtectedApp({ theme, setTheme, onLogout }) {
           }
         />
 
+        {/* Spiritual and personal development */}
         <Route path="/spiritual" element={<Spiritual />} />
         <Route path="/health" element={<Health />} />
         <Route path="/reports" element={<Reports />} />
 
-        {/* Bible */}
+        {/* Bible translations */}
         <Route
           path="/bible"
           element={<BibleTranslations />}
+        />
+
+        {/* Bible Tracker */}
+        <Route
+          path="/bible-tracker"
+          element={<BibleTracker />}
         />
 
         {/* Unknown routes */}

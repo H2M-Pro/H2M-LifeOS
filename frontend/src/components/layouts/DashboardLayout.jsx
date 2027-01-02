@@ -26,6 +26,7 @@ function DashboardLayout({
     { label: "Skills & Projects", icon: "⌘", path: "/skills" },
     { label: "Finance", icon: "◈", path: "/finance" },
     { label: "Spiritual Life", icon: "✧", path: "/spiritual" },
+    { label: "Bible Tracker", icon: "📖", path: "/bible-tracker" },
     { label: "Health", icon: "♡", path: "/health" },
     { label: "Reports", icon: "▥", path: "/reports" },
   ];
@@ -56,7 +57,6 @@ function DashboardLayout({
 
     setIsLoggingOut(true);
 
-    // Clear the authentication session and redirect.
     if (onLogout) {
       onLogout();
     } else {
@@ -91,9 +91,7 @@ function DashboardLayout({
   return (
     <div className={`app-layout ${theme}`}>
 
-      {/* ======================================
-          MOBILE SIDEBAR OVERLAY
-      ======================================= */}
+      {/* MOBILE SIDEBAR OVERLAY */}
 
       {menuOpen && (
         <div
@@ -102,10 +100,7 @@ function DashboardLayout({
         />
       )}
 
-
-      {/* ======================================
-          SIDEBAR
-      ======================================= */}
+      {/* SIDEBAR */}
 
       <aside
         className={`sidebar ${
@@ -114,8 +109,8 @@ function DashboardLayout({
       >
 
         {/* BRAND */}
-        <div className="sidebar-brand">
 
+        <div className="sidebar-brand">
           <img
             src={
               theme === "dark"
@@ -130,13 +125,11 @@ function DashboardLayout({
             <h2>H2M LifeOS</h2>
             <span>PERSONAL LIFE MANAGEMENT</span>
           </div>
-
         </div>
 
-
         {/* NAVIGATION */}
-        <nav className="sidebar-navigation">
 
+        <nav className="sidebar-navigation">
           {navigationItems.map((item) => (
             <NavLink
               key={item.path}
@@ -156,21 +149,19 @@ function DashboardLayout({
               <span>{item.label}</span>
             </NavLink>
           ))}
-
         </nav>
 
-
         {/* SIDEBAR FOOTER */}
+
         <div className="sidebar-footer">
           <p>Rooted in God.</p>
           <p>Disciplined in Growth.</p>
           <p>Established for Impact.</p>
         </div>
 
-
         {/* LOGOUT ACTION */}
-        <div className="sidebar-logout">
 
+        <div className="sidebar-logout">
           <button
             type="button"
             className="sidebar-logout-button"
@@ -202,21 +193,17 @@ function DashboardLayout({
               →
             </span>
           </button>
-
         </div>
 
       </aside>
 
-
-      {/* ======================================
-          MAIN CONTENT
-      ======================================= */}
+      {/* MAIN CONTENT */}
 
       <div className="main-wrapper">
 
         {/* TOPBAR */}
-        <header className="topbar">
 
+        <header className="topbar">
           <button
             type="button"
             className="mobile-menu-button"
@@ -235,6 +222,7 @@ function DashboardLayout({
           <div className="topbar-actions">
 
             {/* THEME SWITCH */}
+
             <button
               type="button"
               className="theme-toggle"
@@ -254,24 +242,19 @@ function DashboardLayout({
             </button>
 
           </div>
-
         </header>
 
-
         {/* PAGE CONTENT */}
+
         <main className="page-content">
           {children}
         </main>
 
       </div>
 
-
-      {/* ======================================
-          LOGOUT CONFIRMATION DIALOG
-      ======================================= */}
+      {/* LOGOUT CONFIRMATION DIALOG */}
 
       {showLogoutModal && (
-
         <div
           className="logout-backdrop"
           onMouseDown={(event) => {
@@ -293,6 +276,7 @@ function DashboardLayout({
           >
 
             {/* CLOSE BUTTON */}
+
             <button
               type="button"
               className="logout-close"
@@ -303,8 +287,8 @@ function DashboardLayout({
               ×
             </button>
 
-
             {/* ICON */}
+
             <div className="logout-dialog-icon">
               <svg
                 viewBox="0 0 24 24"
@@ -321,10 +305,9 @@ function DashboardLayout({
               </svg>
             </div>
 
-
             {/* TEXT */}
-            <div className="logout-dialog-content">
 
+            <div className="logout-dialog-content">
               <span className="logout-eyebrow">
                 SESSION MANAGEMENT
               </span>
@@ -337,26 +320,22 @@ function DashboardLayout({
                 Are you sure you want to sign out of
                 H2M LifeOS?
               </p>
-
             </div>
 
-
             {/* SESSION INFORMATION */}
-            <div className="logout-session-info">
 
+            <div className="logout-session-info">
               <span className="logout-session-indicator" />
 
               <div>
                 <strong>Current session</strong>
                 <small>Active · H2M LifeOS</small>
               </div>
-
             </div>
 
-
             {/* ACTIONS */}
-            <div className="logout-dialog-actions">
 
+            <div className="logout-dialog-actions">
               <button
                 type="button"
                 className="logout-stay-button"
@@ -384,20 +363,17 @@ function DashboardLayout({
                   </>
                 )}
               </button>
-
             </div>
 
-
             {/* FOOTER */}
+
             <div className="logout-dialog-footer">
               <span>H2M</span>
               <p>Hope to Millions · Personal Workspace</p>
             </div>
 
           </section>
-
         </div>
-
       )}
 
     </div>
